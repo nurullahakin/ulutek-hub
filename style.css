@@ -175,27 +175,37 @@ a:hover {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: minmax(0, 1fr) 290px;
+    align-items: start;
     gap: 16px;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+.feed {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.sidebar {
+    display: grid;
+    gap: 16px;
 }
 
 .wide {
     grid-column: 1 / -1;
 }
 
-.span2 {
-    grid-column: span 2;
-}
-
 @media (max-width: 960px) {
     .grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
+}
 
-    .span2 {
-        grid-column: auto;
+@media (max-width: 700px) {
+    .feed {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -228,19 +238,15 @@ a:hover {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
 }
 
 .stat {
     --c: var(--brand);
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 16px 18px;
-    background: var(--card);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
+    gap: 12px;
 }
 
 .stat:nth-child(2) { --c: var(--brand-2); }
@@ -248,16 +254,16 @@ a:hover {
 .stat:nth-child(4) { --c: var(--plum); }
 
 .stat .icon {
-    width: 44px;
-    height: 44px;
-    padding: 11px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    padding: 9px;
+    border-radius: 8px;
     color: var(--c);
     background: color-mix(in srgb, var(--c) 14%, transparent);
 }
 
 .stat .value {
-    font-size: 26px;
+    font-size: 18px;
     font-weight: 700;
     line-height: 1.1;
     color: var(--c);
@@ -276,29 +282,30 @@ a:hover {
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 12px;
+    gap: 18px;
 }
 
 .list li {
     display: flex;
-    gap: 12px;
+    gap: 14px;
     align-items: flex-start;
 }
 
 .list .title {
+    font-size: 16px;
     font-weight: 500;
 }
 
 .list .meta {
     color: var(--muted);
-    font-size: 12px;
-    margin-top: 2px;
+    font-size: 13px;
+    margin-top: 4px;
 }
 
 .badge {
     flex: none;
-    width: 48px;
-    padding: 5px 0;
+    width: 56px;
+    padding: 8px 0;
     border-radius: 8px;
     text-align: center;
     color: var(--brand);
@@ -306,7 +313,7 @@ a:hover {
 }
 
 .badge .d {
-    font-size: 18px;
+    font-size: 22px;
     font-weight: 700;
     line-height: 1;
 }
@@ -337,8 +344,8 @@ a:hover {
 
 .thumb {
     flex: none;
-    width: 72px;
-    height: 48px;
+    width: 108px;
+    height: 72px;
     border-radius: 6px;
     object-fit: cover;
     background: var(--line);

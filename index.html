@@ -27,32 +27,36 @@
     </header>
 
     <main class="grid">
-        <section class="wide stats" id="stats"></section>
+        <div class="feed">
+            <section class="card">
+                <h2 data-icon="calendar">Etkinlikler</h2>
+                <ul id="events" class="list"></ul>
+            </section>
 
-        <section class="card">
-            <h2 data-icon="calendar">Etkinlikler</h2>
-            <ul id="events" class="list"></ul>
-        </section>
+            <section class="card">
+                <h2 data-icon="newspaper">Haberler</h2>
+                <ul id="news" class="list"></ul>
+            </section>
 
-        <section class="card">
-            <h2 data-icon="newspaper">Haberler</h2>
-            <ul id="news" class="list"></ul>
-        </section>
+            <section class="card wide">
+                <h2 data-icon="zap">Hızlı Erişim</h2>
+                <ul id="quick" class="tiles"></ul>
+            </section>
+        </div>
 
-        <section class="card">
-            <h2 data-icon="phone">İletişim</h2>
-            <ul id="contact" class="facts"></ul>
-        </section>
+        <aside class="sidebar">
+            <section class="card stats" id="stats"></section>
 
-        <section class="card span2">
-            <h2 data-icon="zap">Hızlı Erişim</h2>
-            <ul id="quick" class="tiles"></ul>
-        </section>
+            <section class="card">
+                <h2 data-icon="phone">İletişim</h2>
+                <ul id="contact" class="facts"></ul>
+            </section>
 
-        <section class="card">
-            <h2 data-icon="share">Ekosistem</h2>
-            <ul id="ecosystem" class="chips"></ul>
-        </section>
+            <section class="card">
+                <h2 data-icon="share">Ekosistem</h2>
+                <ul id="ecosystem" class="chips"></ul>
+            </section>
+        </aside>
     </main>
 </body>
 </html>
