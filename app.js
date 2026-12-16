@@ -30,6 +30,35 @@ const ICONS = {
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
 };
 
+// Tooltips for the ecosystem links, by name. Written by hand: the sites' own meta descriptions are too long, empty or wrong.
+const ECOSYSTEM_INFO = {
+    "Ulutek Partnerim": "Teknoloji ve Ar-Ge ihtiyaçlarını uygun firmalarla buluşturan platform",
+    "Ulutek Promer": "Hızlı prototipleme merkezi: 3D baskı, CNC, tasarım desteği",
+    "Butech": "Ulutek'teki yazılım firmalarının kümesi",
+    "Bursa Uludağ TTO": "Üniversitenin teknoloji transfer ofisi: sanayi iş birliği, patent, girişimcilik",
+    "Ulukoza": "Erken aşama girişimler için hızlandırma programı, TÜBİTAK BİGG uygulayıcısı",
+    "Avrupa İşletmeler Ağı": "KOBİ'lere yurt dışında iş ortağı bulma desteği veren Avrupa ağı",
+};
+
+// Loaded on the side, so the page still works if the CDN doesn't.
+const tippyLoad = import("https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/+esm").then(({ default: tippy }) => {
+    tippy.setDefaultProps({ delay: [400, 0], touch: false });
+    return tippy;
+}).catch((err) => {
+    console.warn("Tooltips unavailable:", err);
+    return null;
+});
+
+/**
+ * @param {Element} target
+ * @param {string} content
+ * @param {object} [props] Extra Tippy options
+ */
+async function tooltip(target, content, props = {}) {
+    const tippy = await tippyLoad;
+    return tippy ? tippy(target, { content, ...props }) : null;
+}
+
 /** @param {keyof typeof ICONS} name */
 function icon(name) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -231,7 +260,11 @@ function render(data) {
         document.getElementById("quick").append(li);
     }
     for (const e of data.ecosystem) {
-        document.getElementById("ecosystem").append(el("li", {}, link(e.name, e.url)));
+        const item = link(e.name, e.url);
+        document.getElementById("ecosystem").append(el("li", {}, item));
+        if (ECOSYSTEM_INFO[e.name]) {
+            tooltip(item, ECOSYSTEM_INFO[e.name]);
+        }
     }
 }
 
@@ -253,19 +286,14 @@ function themeLabel() {
 }
 themeBtn.setAttribute("aria-label", themeLabel());
 
-/** @type {any} */
-let themeTip = null;
-// Loaded on the side, so the page still works if the CDN doesn't.
-import("https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/+esm").then(({ default: tippy }) => {
-    themeTip = tippy(themeBtn, { content: themeLabel(), delay: [400, 0], hideOnClick: false, touch: false, aria: { content: null } });
-}).catch((err) => console.warn("Tooltips unavailable:", err));
+const themeTip = tooltip(themeBtn, themeLabel(), { hideOnClick: false, aria: { content: null } });
 
 themeBtn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     localStorage.setItem("theme", next);
     themeBtn.setAttribute("aria-label", themeLabel());
-    themeTip?.setContent(themeLabel());
+    themeTip.then((tip) => tip?.setContent(themeLabel()));
 });
 
 try {
