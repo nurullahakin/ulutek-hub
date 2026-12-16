@@ -167,12 +167,11 @@ function formatDate(date) {
 function renderEvents(ul, events) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const dated = events.map((e) => ({ ...e, d: parseTrDate(e.date) }));
-    // Upcoming first (soonest on top), then past (most recent on top).
-    const upcoming = dated.filter((e) => !e.d || e.d >= today).sort((a, b) => (a.d ?? 0) - (b.d ?? 0));
-    const past = dated.filter((e) => e.d && e.d < today).sort((a, b) => b.d - a.d);
-    for (const e of [...upcoming, ...past]) {
-        const isPast = past.includes(e);
+    // Latest date on top, like the news; undated ones first.
+    const sorted = events.map((e) => ({ ...e, d: parseTrDate(e.date) }))
+        .sort((a, b) => (b.d?.getTime() ?? Number.MAX_VALUE) - (a.d?.getTime() ?? Number.MAX_VALUE));
+    for (const e of sorted) {
+        const isPast = e.d !== null && e.d < today;
         const info = [e.d ? formatDate(e.d) : e.date, e.place].filter(Boolean);
         ul.append(el("li", isPast ? { class: "past" } : {},
             e.image ? link(el("img", { class: "thumb poster", src: e.image, alt: "", loading: "lazy" }), e.url) : null,
