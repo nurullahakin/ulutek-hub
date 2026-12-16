@@ -382,18 +382,16 @@ a:hover {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
 .tiles a {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
-    height: 100%;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: 8px;
     border: 1px solid var(--line);
     font-weight: 500;
@@ -405,9 +403,7 @@ a:hover {
 }
 
 .tiles .icon {
-    width: 14px;
-    height: 14px;
-    color: var(--muted);
+    color: var(--brand);
 }
 
 /* Ecosystem */
