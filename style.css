@@ -445,6 +445,23 @@ hr {
     border: 1px solid var(--line);
 }
 
+/* Full image on hover, as big as fits beside the thumbnail. */
+.tippy-box[data-theme="preview"] {
+    background: none;
+}
+
+.tippy-box[data-theme="preview"] .tippy-content {
+    padding: 0;
+}
+
+.tippy-box[data-theme="preview"] img {
+    display: block;
+    max-width: calc(50vw - 40px);
+    max-height: min(720px, 100vh - 32px);
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
+}
+
 .list li.past .poster {
     opacity: 0.5;
 }

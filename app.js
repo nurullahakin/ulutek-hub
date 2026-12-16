@@ -53,7 +53,7 @@ const tippyLoad = import("https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/+esm").the
 
 /**
  * @param {Element} target
- * @param {string} content
+ * @param {string | Element} content
  * @param {object} [props] Extra Tippy options
  */
 async function tooltip(target, content, props = {}) {
@@ -161,6 +161,27 @@ function formatDate(date) {
 }
 
 /**
+ * Linked thumbnail that shows the full image on hover.
+ * @param {string} src
+ * @param {string} url
+ * @param {"left" | "right"} side Where the full image opens, if it fits
+ * @param {string} [className]
+ */
+function thumb(src, url, side, className = "thumb") {
+    const a = link(el("img", { class: className, src, alt: "", loading: "lazy" }), url);
+    tooltip(a, el("img", { src, alt: "", loading: "lazy" }), {
+        theme: "preview",
+        placement: side,
+        arrow: false,
+        maxWidth: "none",
+        aria: { content: null },
+        // Keep off the window edges.
+        popperOptions: { modifiers: [{ name: "preventOverflow", options: { padding: 16 } }] },
+    });
+    return a;
+}
+
+/**
  * @param {HTMLElement} ul
  * @param {{ title: string, url: string, image: string | null, date: string | null, place: string | null }[]} events
  */
@@ -174,7 +195,7 @@ function renderEvents(ul, events) {
         const isPast = e.d !== null && e.d < today;
         const info = [e.d ? formatDate(e.d) : e.date, e.place].filter(Boolean);
         ul.append(el("li", isPast ? { class: "past" } : {},
-            e.image ? link(el("img", { class: "thumb poster", src: e.image, alt: "", loading: "lazy" }), e.url) : null,
+            e.image ? thumb(e.image, e.url, "left", "thumb poster") : null,
             el("div", {},
                 link(el("span", { class: "title" }, e.title), e.url),
                 el("div", { class: "meta" }, el("span", {}, ...info.flatMap((t, i) => i ? [el("span", { class: "dot" }, " · "), t] : [t])), e.d && !isPast ? el("span", { class: "when" }, relative(e.d, today)) : null),
@@ -191,7 +212,7 @@ function renderNews(ul, news) {
     for (const n of news) {
         const d = parseTrDate(n.date);
         ul.append(el("li", {},
-            n.image ? link(el("img", { class: "thumb", src: n.image, alt: "", loading: "lazy" }), n.url) : null,
+            n.image ? thumb(n.image, n.url, "right") : null,
             el("div", {},
                 link(el("span", { class: "title" }, n.title), n.url),
                 el("div", { class: "meta" }, d ? formatDate(d) : n.date ?? ""),
