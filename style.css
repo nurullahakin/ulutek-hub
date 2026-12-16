@@ -33,6 +33,11 @@
     box-sizing: border-box;
 }
 
+/* Keeps the page from shifting when collapsing removes the scrollbar. */
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     margin: 0;
     padding: 24px 24px calc(5vh + 2rem);
@@ -263,6 +268,48 @@ hr {
     font-size: 17px;
     font-weight: 600;
     opacity: 0.8;
+}
+
+.heading button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    /* Cancels the padding, so the text lines up with the cards. */
+    margin: -8px -12px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.heading button:hover {
+    color: var(--brand);
+    background: var(--tint-hover);
+}
+
+.heading .icon {
+    width: 18px;
+    height: 18px;
+}
+
+.heading [aria-expanded="false"] .icon {
+    transform: rotate(-90deg);
+}
+
+/* Until there are cards to collapse. */
+.heading button:disabled {
+    color: inherit;
+    background: none;
+    cursor: default;
+}
+
+.heading button:disabled .icon {
+    visibility: hidden;
 }
 
 .card {
