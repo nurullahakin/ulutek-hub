@@ -341,6 +341,12 @@ for (const name of /** @type {const} */ (["sun", "moon"])) {
     themeBtn.append(svg);
 }
 
+/** Colours the installed app's title bar like the page. */
+function syncThemeColor() {
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(document.body).backgroundColor);
+}
+syncThemeColor();
+
 /** Names the theme you'd switch to, like the icon. */
 function themeLabel() {
     return document.documentElement.dataset.theme === "dark" ? "Açık tema" : "Koyu tema";
@@ -353,6 +359,7 @@ themeBtn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     localStorage.setItem("theme", next);
+    syncThemeColor();
     themeBtn.setAttribute("aria-label", themeLabel());
     themeTip.then((tip) => tip?.setContent(themeLabel()));
 });
