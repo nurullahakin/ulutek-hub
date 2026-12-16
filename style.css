@@ -544,7 +544,9 @@ hr {
 
 .chips a,
 .chips span {
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid var(--line);
@@ -553,6 +555,15 @@ hr {
 .chips a {
     border-color: var(--tint-line);
     background: var(--tint);
+}
+
+/* White tile: the logos are made for light backgrounds. */
+.chips img {
+    width: 20px;
+    height: 20px;
+    margin-left: -4px;
+    border-radius: 5px;
+    background: #fff;
 }
 
 .chips a:hover {

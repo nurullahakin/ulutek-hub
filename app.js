@@ -32,14 +32,14 @@ const ICONS = {
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
 };
 
-// Tooltips for the ecosystem links, by name. Written by hand: the sites' own meta descriptions are too long, empty or wrong.
+// Tooltips and icons (icons/*.png, cropped from the sites' logos) for the ecosystem links, by name. Texts are written by hand: the sites' own meta descriptions are too long, empty or wrong.
 const ECOSYSTEM_INFO = {
-    "Ulutek Partnerim": "Teknoloji ve Ar-Ge ihtiyaçlarını uygun firmalarla buluşturan platform",
-    "Ulutek Promer": "Hızlı prototipleme merkezi: 3D baskı, CNC, tasarım desteği",
-    "Butech": "Ulutek'teki yazılım firmalarının kümesi",
-    "Bursa Uludağ TTO": "Üniversitenin teknoloji transfer ofisi: sanayi iş birliği, patent, girişimcilik",
-    "Ulukoza": "Erken aşama girişimler için hızlandırma programı, TÜBİTAK BİGG uygulayıcısı",
-    "Avrupa İşletmeler Ağı": "KOBİ'lere yurt dışında iş ortağı bulma desteği veren Avrupa ağı",
+    "Ulutek Partnerim": { text: "Teknoloji ve Ar-Ge ihtiyaçlarını uygun firmalarla buluşturan platform", icon: "partnerim" },
+    "Ulutek Promer": { text: "Hızlı prototipleme merkezi: 3D baskı, CNC, tasarım desteği", icon: "promer" },
+    "Butech": { text: "Ulutek'teki yazılım firmalarının kümesi", icon: "butech" },
+    "Bursa Uludağ TTO": { text: "Üniversitenin teknoloji transfer ofisi: sanayi iş birliği, patent, girişimcilik", icon: "tto" },
+    "Ulukoza": { text: "Erken aşama girişimler için hızlandırma programı, TÜBİTAK BİGG uygulayıcısı", icon: "ulukoza" },
+    "Avrupa İşletmeler Ağı": { text: "KOBİ'lere yurt dışında iş ortağı bulma desteği veren Avrupa ağı" },
 };
 
 // Loaded on the side, so the page still works if the CDN doesn't.
@@ -261,8 +261,12 @@ function render(data) {
     for (const e of data.ecosystem) {
         const item = link(e.name, e.url);
         document.getElementById("ecosystem").append(el("li", {}, item));
-        if (ECOSYSTEM_INFO[e.name]) {
-            tooltip(item, ECOSYSTEM_INFO[e.name]);
+        const info = ECOSYSTEM_INFO[e.name];
+        if (info?.icon) {
+            item.prepend(el("img", { src: `icons/${info.icon}.png`, alt: "" }));
+        }
+        if (info) {
+            tooltip(item, info.text);
         }
     }
 }
