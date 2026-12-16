@@ -331,6 +331,8 @@ for (const h of document.querySelectorAll("[data-icon]")) {
 
 document.getElementById("stats-toggle").append(icon("chevron"));
 
+tooltip(document.getElementById("repo"), "GitHub repo", { aria: { content: null } });
+
 // Theme toggle: index.html already applied the saved/system theme; this flips and remembers it.
 const themeBtn = document.getElementById("theme");
 for (const name of /** @type {const} */ (["sun", "moon"])) {
