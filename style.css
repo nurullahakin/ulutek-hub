@@ -35,7 +35,7 @@
 
 body {
     margin: 0;
-    padding: 24px;
+    padding: 24px 24px calc(5vh + 2rem);
     background: var(--bg);
     color: var(--text);
     font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
@@ -178,22 +178,19 @@ a:hover {
 
 .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 290px;
-    align-items: start;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 16px;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-.feed {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+/* Cards are half width unless marked. */
+.grid > * {
+    grid-column: span 3;
 }
 
-.sidebar {
-    display: grid;
-    gap: 16px;
+.third {
+    grid-column: span 2;
 }
 
 .wide {
@@ -201,15 +198,38 @@ a:hover {
 }
 
 @media (max-width: 960px) {
-    .grid {
-        grid-template-columns: minmax(0, 1fr);
+    .third {
+        grid-column: span 3;
+    }
+
+    .lead {
+        grid-column: 1 / -1;
     }
 }
 
 @media (max-width: 700px) {
-    .feed {
+    .grid {
         grid-template-columns: minmax(0, 1fr);
     }
+
+    .grid > * {
+        grid-column: 1 / -1;
+    }
+}
+
+hr {
+    width: 100%;
+    margin: 1rem 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+}
+
+/* Titles the cards after it. */
+.heading {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    opacity: 0.8;
 }
 
 .card {
