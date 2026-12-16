@@ -246,10 +246,26 @@ for (const name of /** @type {const} */ (["sun", "moon"])) {
     svg.classList.add(name);
     themeBtn.append(svg);
 }
+
+/** Names the theme you'd switch to, like the icon. */
+function themeLabel() {
+    return document.documentElement.dataset.theme === "dark" ? "Açık tema" : "Koyu tema";
+}
+themeBtn.setAttribute("aria-label", themeLabel());
+
+/** @type {any} */
+let themeTip = null;
+// Loaded on the side, so the page still works if the CDN doesn't.
+import("https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/+esm").then(({ default: tippy }) => {
+    themeTip = tippy(themeBtn, { content: themeLabel(), delay: [400, 0], hideOnClick: false, touch: false, aria: { content: null } });
+}).catch((err) => console.warn("Tooltips unavailable:", err));
+
 themeBtn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     localStorage.setItem("theme", next);
+    themeBtn.setAttribute("aria-label", themeLabel());
+    themeTip?.setContent(themeLabel());
 });
 
 try {

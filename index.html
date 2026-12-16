@@ -9,6 +9,7 @@
         document.documentElement.dataset.theme = localStorage.getItem("theme")
             ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy.css">
     <link rel="stylesheet" href="style.css">
     <script type="module" src="app.js"></script>
 </head>
@@ -23,7 +24,7 @@
             <p id="updated" class="pill"></p>
             <a class="repo" href="https://github.com/nurullahakin/ulutek-hub" target="_blank" rel="noopener" data-icon="github"><span>GitHub</span></a>
         </div>
-        <button id="theme" class="theme-btn" type="button" aria-label="Tema değiştir"></button>
+        <button id="theme" class="theme-btn" type="button"></button>
     </header>
 
     <main class="grid">
