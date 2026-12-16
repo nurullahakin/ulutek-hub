@@ -12,6 +12,9 @@
     --brand-2: #399fb5;
     --coral: light-dark(#d9785a, #ec9f84);
     --plum: light-dark(#8a5a9e, #c49ad6);
+    --tint: color-mix(in srgb, var(--brand-2) 4%, transparent);
+    --tint-hover: color-mix(in srgb, var(--brand-2) 10%, transparent);
+    --tint-line: color-mix(in srgb, var(--brand-2) 15%, transparent);
     --past: light-dark(#a0aab4, #5d6873);
     --shadow-1: light-dark(rgb(15 40 50 / 0.06), rgb(0 0 0 / 0.15));
     --shadow-2: light-dark(rgb(15 40 50 / 0.04), rgb(0 0 0 / 0.1));
@@ -118,16 +121,16 @@ a:hover {
     width: 36px;
     height: 36px;
     padding: 0;
-    border: 1px solid var(--line);
+    border: 1px solid var(--tint-line);
     border-radius: 8px;
-    background: transparent;
-    color: var(--muted);
+    background: var(--tint);
+    color: var(--brand);
     cursor: pointer;
 }
 
 .theme-btn:hover {
-    color: var(--brand);
     border-color: var(--brand-2);
+    background: var(--tint-hover);
 }
 
 /* Show the icon for the theme you'd switch to. */
@@ -393,13 +396,14 @@ a:hover {
     gap: 8px;
     padding: 9px 12px;
     border-radius: 8px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--tint-line);
+    background: var(--tint);
     font-weight: 500;
 }
 
 .tiles a:hover {
     border-color: var(--brand-2);
-    background: color-mix(in srgb, var(--brand-2) 8%, transparent);
+    background: var(--tint-hover);
 }
 
 .tiles .icon {
@@ -425,8 +429,14 @@ a:hover {
     border: 1px solid var(--line);
 }
 
+.chips a {
+    border-color: var(--tint-line);
+    background: var(--tint);
+}
+
 .chips a:hover {
     border-color: var(--brand-2);
+    background: var(--tint-hover);
 }
 
 .chips span {
