@@ -1,0 +1,160 @@
+{
+    "scrapedAt": "2026-12-16T13:46:13.938Z",
+    "source": "https://ulutek.com.tr/",
+    "name": "Ulutek Teknopark",
+    "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
+    "logo": "https://ulutek.com.tr/Uploads/ulutek-logo-86664d71e76c4a08b23f8f6744601a79.svg",
+    "contact": {
+        "address": "Görükle Mah. Üniversite-1 Cad. No:933 Bursa Uludağ Üniversitesi Görükle Kampüsü Nilüfer/BURSA, TÜRKİYE",
+        "phone": "+90 224 280 84 00",
+        "email": "ulutek@ulutek.com.tr",
+        "kep": "ulutek@hs03.kep.tr",
+        "hours": "Mo 08:00-17:00 Tu 08:00-17:00 We 08:00-17:00 Th 08:00-17:00 Fr 08:00-17:00",
+        "map": "https://maps.app.goo.gl/x3EPWTyDuNhrZ3jV7",
+        "geo": {
+            "lat": 40.22244552635525,
+            "lng": 28.858939984382637
+        }
+    },
+    "stats": [
+        {
+            "label": "Toplam Firma Sayısı",
+            "value": 200
+        },
+        {
+            "label": "Kuluçka Firma Sayısı",
+            "value": 70
+        },
+        {
+            "label": "Proje Sayısı",
+            "value": 3000
+        },
+        {
+            "label": "Toplam Personel Sayısı",
+            "value": 1300
+        }
+    ],
+    "news": [
+        {
+            "title": "Bursa Game Jam 2026’da Üç Günlük Heyecan Ödül Töreniyle Taçlandı",
+            "url": "https://ulutek.com.tr/bursa-game-jam-2026da-uc-gunluk-heyecan-odul-toreniyle-taclandi",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-087d54fd73ad.jpg",
+            "date": "15 Aralık 2026 Salı",
+            "place": null
+        },
+        {
+            "title": "Ulutek Teknopark’ta Yeni Dönem: Yeni Genel Müdür Doç.Dr. Halil İbrahim Akyıldız Oldu",
+            "url": "https://ulutek.com.tr/ulutek-teknoparkta-yeni-donem-yeni-genel-mudur-doc-dr-halil-ibrahim-akyildiz-oldu",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-0ab7a75086c1.jpg",
+            "date": "09 Aralık 2026 Çarşamba",
+            "place": null
+        },
+        {
+            "title": "ULUTEK’te Kuluçka Girişimleri ve Yatırımcılar Bir Araya Geldi",
+            "url": "https://ulutek.com.tr/ulutekte-kulucka-girisimleri-ve-yatirimcilar-bir-araya-geldi",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-89fe6de9.jpg",
+            "date": "30 Kasım 2026 Pazartesi",
+            "place": null
+        },
+        {
+            "title": "Bursa’nın Ar-Ge Altyapısı ULUTEK ve BUÜ İş Birliğiyle Güçleniyor",
+            "url": "https://ulutek.com.tr/bursanin-ar-ge-altyapisi-ulutek-ve-buu-is-birligiyle-gucleniyor",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-fe0ca67563ae.jpg",
+            "date": "27 Kasım 2026 Cuma",
+            "place": null
+        }
+    ],
+    "events": [
+        {
+            "title": "Yeni İşgücü ve Liderlik Modelleri: Fraksiyonel Liderlikle Büyüme",
+            "url": "https://ulutek.com.tr/yeni-isgucu-ve-liderlik-modelleri-fraksiyonel-liderlikle-buyume",
+            "image": "https://ulutek.com.tr//Uploads/2026/11/web-f0b090257c34.jpg",
+            "date": "12 Ocak 2027 Salı",
+            "place": "Ulutek Teknopark Seminer Salonu"
+        },
+        {
+            "title": "Ulutek Teknopark Mevzuat ve Uygulamalar Danışmanlık Toplantısı",
+            "url": "https://ulutek.com.tr/ulutek-teknopark-mevzuat-ve-uygulamalar-danismanlik-toplantisi-2",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-5b65a7df.jpg",
+            "date": "17 Aralık 2026 Perşembe",
+            "place": "Ulutek Teknopark Seminer Salonu"
+        },
+        {
+            "title": "Bursa Game Jam (BGJ)",
+            "url": "https://ulutek.com.tr/bursa-game-jam-bgj",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-68aa24bb4ccf.jpg",
+            "date": "11 Aralık 2026 Cuma",
+            "place": "Ulutek Teknopark"
+        },
+        {
+            "title": "ULUTEK Kuluçka Girişimleri & Yatırımcı Buluşmaları",
+            "url": "https://ulutek.com.tr/ulutek-kulucka-girisimleri-yatirimci-bulusmalari",
+            "image": "https://ulutek.com.tr//Uploads/2026/11/web-ca309dcc1f33.jpg",
+            "date": "30 Kasım 2026 Pazartesi",
+            "place": "Ulutek Teknopark Seminer Salonu"
+        }
+    ],
+    "ecosystem": [
+        {
+            "name": "Ulutek Partnerim",
+            "url": "https://ulutekpartnerim.com/"
+        },
+        {
+            "name": "Ulutek Promer",
+            "url": "https://ulutekpromer.com/"
+        },
+        {
+            "name": "Butech",
+            "url": "https://butech.biz/"
+        },
+        {
+            "name": "Bursa Uludağ TTO",
+            "url": "https://bursauludagtto.com/"
+        },
+        {
+            "name": "Ulukoza",
+            "url": "https://ulukoza.com/"
+        },
+        {
+            "name": "Avrupa İşletmeler Ağı",
+            "url": null
+        }
+    ],
+    "quickLinks": [
+        {
+            "name": "Argeportal",
+            "url": "https://argeportal.ulutek.com.tr/"
+        },
+        {
+            "name": "Elektronik Belge Yönetim Sistemi (EBYS)",
+            "url": "https://ebys.ulutek.com.tr/"
+        },
+        {
+            "name": "Ulutek Kariyer",
+            "url": "https://kariyer.ulutek.com.tr/"
+        },
+        {
+            "name": "Salon Rezervasyonu",
+            "url": "https://firmaportal.ulutek.com.tr/"
+        },
+        {
+            "name": "Firma Portalı",
+            "url": "https://firmaportal.ulutek.com.tr/"
+        },
+        {
+            "name": "Yemek Listesi",
+            "url": "https://ulutek.com.tr/yemek-liste"
+        },
+        {
+            "name": "Ulutek Servis Aracı Saatleri",
+            "url": "https://ulutek.com.tr/ulutek-metro-hatti-servis-araci-saatleri"
+        }
+    ],
+    "social": [
+        "https://www.facebook.com/ulutekteknopark",
+        "https://x.com/ulutekteknopark",
+        "https://www.instagram.com/ulutekteknopark/",
+        "https://www.linkedin.com/company/ulutekteknopark/",
+        "https://www.youtube.com/ulutekteknopark"
+    ]
+}
