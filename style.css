@@ -398,7 +398,6 @@ a:hover {
     border-radius: 8px;
     border: 1px solid var(--tint-line);
     background: var(--tint);
-    font-weight: 500;
 }
 
 .tiles a:hover {
