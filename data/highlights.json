@@ -1,0 +1,136 @@
+{
+    "images": [
+        "https://ulutek.com.tr/Uploads/index-banner-e95981e07653422abea347b21e2f0730.jpg",
+        "https://ulutek.com.tr/Uploads/index-banner-a032ca294892474f99d3a8b91e50b2d5.jpg",
+        "https://ulutek.com.tr/Uploads/index-banner-12788ee23b6343b9b9171afff16b9f42.jpg"
+    ],
+    "sections": [
+        {
+            "title": "Ar-Ge Faaliyetleri ve Çıktıları",
+            "icon": "flask",
+            "groups": [
+                {
+                    "name": "Ar-Ge Faaliyeti",
+                    "items": [
+                        { "value": "360+", "label": "Ar-Ge firması" },
+                        { "value": "110+", "label": "kuluçka firması" },
+                        { "value": "70", "label": "akademik spin-off" },
+                        { "value": "5.600+", "label": "Ar-Ge personeli" }
+                    ]
+                },
+                {
+                    "name": "Ar-Ge Çıktıları",
+                    "items": [
+                        { "value": "3.000+", "label": "Ar-Ge projesi" },
+                        { "value": "5+ milyar ₺", "label": "ciro" },
+                        { "value": "1.960", "label": "yeni ürün" },
+                        { "value": "3,6+ milyar ₺", "label": "Ar-Ge harcaması" },
+                        { "value": "330+", "label": "FSMH" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Globalleşme ve Üniversite-Sanayi İş Birliği",
+            "icon": "globe",
+            "groups": [
+                {
+                    "name": "Üniversite Sanayi İş Birliği",
+                    "items": [
+                        { "value": "400+", "label": "üniversite iş birliğiyle proje" },
+                        { "value": "500+", "label": "akademisyen danışmanlığı" },
+                        { "value": "60+", "label": "akademik spin-off" },
+                        { "value": "17", "label": "OSB iş birliği protokolü" }
+                    ]
+                },
+                {
+                    "name": "Global Faaliyetler",
+                    "items": [
+                        { "value": "38+ milyon ₺", "label": "ihracat" },
+                        { "value": "85", "label": "ihracatçı firma" },
+                        { "value": "10+", "label": "yabancı firma" },
+                        { "value": "11", "label": "yurt dışı irtibat noktası" },
+                        { "value": "60", "label": "firmayla küme faaliyetleri" }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Katma Değerler",
+            "icon": "trend",
+            "groups": [
+                {
+                    "name": "Ulutek Partnerim Platformu",
+                    "items": [
+                        { "value": "100+", "label": "gelen talep" },
+                        { "value": "500+", "label": "firma eşleşmesi" },
+                        { "value": "185+", "label": "çözüm ortağı" },
+                        { "value": "30+", "label": "paydaş kurum kuruluş" }
+                    ]
+                },
+                {
+                    "name": "Ulutek Maker Çocuk",
+                    "items": [
+                        { "value": "3.000+", "label": "katılımcı çocuk" },
+                        { "value": "750+", "label": "workshop" },
+                        { "value": "9.000", "label": "saat eğitim süresi" }
+                    ]
+                },
+                {
+                    "name": "Ulutek Promer",
+                    "items": [
+                        { "value": "1.000+", "label": "prototip üretimi" },
+                        { "value": "100+", "label": "faydalanan işletme & girişimci" },
+                        { "value": "9", "label": "FSMH başvuru/tescil" }
+                    ]
+                },
+                {
+                    "name": "İş Geliştirme Faaliyeti",
+                    "items": [
+                        { "value": "150 Mn+", "label": "değerleme ile 5 girişime yatırım" },
+                        { "value": "1.500+", "label": "firma B2B eşleştirmesi" },
+                        { "value": "60+", "label": "girişimci-yatırımcı buluşması" },
+                        { "value": "50", "label": "firma fuar katılımı" },
+                        { "value": "70", "label": "Ulutek firma ziyareti" }
+                    ]
+                },
+                {
+                    "name": "Ulutek Akademi",
+                    "items": [
+                        { "value": "55", "label": "eğitim & etkinlik" },
+                        { "value": "2.500+", "label": "katılımcı" },
+                        { "value": "70", "label": "firma-mentör eşleşmesi" },
+                        { "value": "30", "label": "firmaya danışmanlık" }
+                    ]
+                },
+                {
+                    "name": "FSMH",
+                    "items": [
+                        { "value": "5.", "label": "Teknopark Patent Ligi sırası" },
+                        { "value": "117", "label": "patent başvuru/tescil" },
+                        { "value": "50", "label": "faydalı model başvuru/tescil" },
+                        { "value": "94", "label": "marka tescil" },
+                        { "value": "77", "label": "yazılım telif tescil" }
+                    ]
+                },
+                {
+                    "name": "Ulutek Kariyer",
+                    "items": [
+                        { "value": "5.500+", "label": "CV havuzu ilanı" },
+                        { "value": "185+", "label": "firmada istihdam imkanı" },
+                        { "value": "60+", "label": "kariyer fırsatı paylaşımı" }
+                    ]
+                },
+                {
+                    "name": "Basında Ulutek",
+                    "items": [
+                        { "value": "144", "label": "gazete haberi" },
+                        { "value": "2.175", "label": "internet haberi" },
+                        { "value": "53", "label": "basın bülteni" },
+                        { "value": "732", "label": "sosyal medya gönderisi" }
+                    ]
+                }
+            ]
+        }
+    ]
+}

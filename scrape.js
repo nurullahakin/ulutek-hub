@@ -2,10 +2,11 @@
 // Safe to run repeatedly: the file is only replaced when the scrape looks complete.
 
 import * as cheerio from "cheerio";
-import { mkdir, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 
 const BASE = "https://ulutek.com.tr";
 const OUT = "data/site.json";
+const HIGHLIGHTS = "data/highlights.json";
 
 /**
  * @param {string} path
@@ -49,8 +50,25 @@ function cards($, heading) {
     }).get();
 }
 
+/**
+ * The highlight stats are typed by hand from slider images, so only check whether those images changed.
+ * @param {cheerio.CheerioAPI} $
+ */
+async function checkHighlights($) {
+    try {
+        const { images } = JSON.parse(await readFile(HIGHLIGHTS, "utf8"));
+        const current = $(".rbt-gif-banner-area img").map((_, el) => abs($(el).attr("src"))).get();
+        if (current.join() !== images.join()) {
+            console.warn(`Slider images changed; update ${HIGHLIGHTS} by hand:\n${current.join("\n") || "(none found)"}`);
+        }
+    } catch (err) {
+        console.warn(`Could not check ${HIGHLIGHTS}: ${err.message}`);
+    }
+}
+
 async function scrape() {
     const $ = await load("/");
+    await checkHighlights($);
     const $c = await load("/iletisim");
 
     const org = JSON.parse($c('script[type="application/ld+json"]').first().text());

@@ -25,6 +25,8 @@ Opening `index.html` directly from disk won't work: the browser blocks loading t
 
 Run `npm run scrape` whenever you want fresh data. If the site's layout changes and the scrape comes back empty, the existing `data/site.json` is kept and the command exits with an error.
 
+The stats under the quick links only exist as images on the site, so they're typed by hand into `data/highlights.json`. The scrape warns when those images change.
+
 ## Screenshot
 
 ![Screenshot](screenshot.png)

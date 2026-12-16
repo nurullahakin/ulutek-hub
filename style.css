@@ -429,6 +429,38 @@ hr {
     color: var(--brand);
 }
 
+/* Highlights */
+
+.highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px 24px;
+}
+
+.highlights h3 {
+    margin: 0 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand);
+}
+
+.highlights ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 3px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.highlights b {
+    font-weight: 600;
+    color: var(--text);
+}
+
 /* Ecosystem */
 
 .chips {
