@@ -1,34 +1,29 @@
 /* Brand colours from ulutek.com.tr: primary #399FB5, secondary #076E86, coral #E9967A. */
 
+/* light-dark() picks by color-scheme: the system's, or the one data-theme on <html> forces (see index.html). */
 :root {
     color-scheme: light dark;
-    --bg: #eef3f5;
-    --card: #ffffff;
-    --text: #1d2b33;
-    --muted: #64748b;
-    --line: #e2e8ec;
-    --brand: #076e86;
+    --bg: light-dark(#eef3f5, #161c21);
+    --card: light-dark(#ffffff, #1f272e);
+    --text: light-dark(#1d2b33, #e3eaee);
+    --muted: light-dark(#64748b, #8e9ba6);
+    --line: light-dark(#e2e8ec, #2c363f);
+    --brand: light-dark(#076e86, #5cc0d6);
     --brand-2: #399fb5;
-    --coral: #d9785a;
-    --plum: #8a5a9e;
-    --past: #a0aab4;
-    --shadow: 0 1px 2px rgb(15 40 50 / 0.06), 0 4px 12px rgb(15 40 50 / 0.04);
+    --coral: light-dark(#d9785a, #ec9f84);
+    --plum: light-dark(#8a5a9e, #c49ad6);
+    --past: light-dark(#a0aab4, #5d6873);
+    --shadow-1: light-dark(rgb(15 40 50 / 0.06), transparent);
+    --shadow-2: light-dark(rgb(15 40 50 / 0.04), transparent);
+    --shadow: 0 1px 2px var(--shadow-1), 0 4px 12px var(--shadow-2);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #161c21;
-        --card: #1f272e;
-        --text: #e3eaee;
-        --muted: #8e9ba6;
-        --line: #2c363f;
-        --brand: #5cc0d6;
-        --brand-2: #399fb5;
-        --coral: #ec9f84;
-        --plum: #c49ad6;
-        --past: #5d6873;
-        --shadow: none;
-    }
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
 }
 
 * {
@@ -115,6 +110,34 @@ a:hover {
     flex-direction: column;
     align-items: flex-end;
     gap: 8px;
+}
+
+.theme-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    color: var(--brand);
+    border-color: var(--brand-2);
+}
+
+/* Show the icon for the theme you'd switch to. */
+.theme-btn .sun,
+:root[data-theme="dark"] .theme-btn .moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-btn .sun {
+    display: block;
 }
 
 .repo {
