@@ -409,25 +409,8 @@ hr {
     margin-top: 4px;
 }
 
-.badge {
-    flex: none;
-    width: 56px;
-    padding: 8px 0;
-    border-radius: 8px;
-    text-align: center;
-    color: var(--brand);
-    background: color-mix(in srgb, var(--brand-2) 14%, transparent);
-}
-
-.badge .d {
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.badge .m {
-    font-size: 11px;
-    text-transform: uppercase;
+.dot {
+    margin-inline: 5px;
 }
 
 .when {
@@ -436,11 +419,6 @@ hr {
     font-size: 11px;
     color: var(--coral);
     background: color-mix(in srgb, var(--coral) 14%, transparent);
-}
-
-.list li.past .badge {
-    color: var(--past);
-    background: color-mix(in srgb, var(--past) 14%, transparent);
 }
 
 .list li.past .title {
@@ -454,6 +432,16 @@ hr {
     border-radius: 6px;
     object-fit: cover;
     background: var(--line);
+}
+
+/* Event images are portrait posters (4:5). */
+.poster {
+    width: 58px;
+    border: 1px solid var(--line);
+}
+
+.list li.past .poster {
+    opacity: 0.5;
 }
 
 /* Contact */

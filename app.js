@@ -156,16 +156,13 @@ function relative(date, today) {
 }
 
 /** @param {Date} date */
-function badge(date) {
-    return el("div", { class: "badge" },
-        el("div", { class: "d" }, String(date.getDate())),
-        el("div", { class: "m" }, date.toLocaleString("tr-TR", { month: "short" })),
-    );
+function formatDate(date) {
+    return date.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 }
 
 /**
  * @param {HTMLElement} ul
- * @param {{ title: string, url: string, date: string | null, place: string | null }[]} events
+ * @param {{ title: string, url: string, image: string | null, date: string | null, place: string | null }[]} events
  */
 function renderEvents(ul, events) {
     const today = new Date();
@@ -176,11 +173,12 @@ function renderEvents(ul, events) {
     const past = dated.filter((e) => e.d && e.d < today).sort((a, b) => b.d - a.d);
     for (const e of [...upcoming, ...past]) {
         const isPast = past.includes(e);
+        const info = [e.d ? formatDate(e.d) : e.date, e.place].filter(Boolean);
         ul.append(el("li", isPast ? { class: "past" } : {},
-            e.d ? badge(e.d) : null,
+            e.image ? link(el("img", { class: "thumb poster", src: e.image, alt: "", loading: "lazy" }), e.url) : null,
             el("div", {},
                 link(el("span", { class: "title" }, e.title), e.url),
-                el("div", { class: "meta" }, e.place ?? "", e.d && !isPast ? el("span", { class: "when" }, relative(e.d, today)) : null),
+                el("div", { class: "meta" }, el("span", {}, ...info.flatMap((t, i) => i ? [el("span", { class: "dot" }, " · "), t] : [t])), e.d && !isPast ? el("span", { class: "when" }, relative(e.d, today)) : null),
             ),
         ));
     }
@@ -197,7 +195,7 @@ function renderNews(ul, news) {
             n.image ? link(el("img", { class: "thumb", src: n.image, alt: "", loading: "lazy" }), n.url) : null,
             el("div", {},
                 link(el("span", { class: "title" }, n.title), n.url),
-                el("div", { class: "meta" }, d ? d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : n.date ?? ""),
+                el("div", { class: "meta" }, d ? formatDate(d) : n.date ?? ""),
             ),
         ));
     }
