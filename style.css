@@ -13,8 +13,8 @@
     --coral: light-dark(#d9785a, #ec9f84);
     --plum: light-dark(#8a5a9e, #c49ad6);
     --past: light-dark(#a0aab4, #5d6873);
-    --shadow-1: light-dark(rgb(15 40 50 / 0.06), transparent);
-    --shadow-2: light-dark(rgb(15 40 50 / 0.04), transparent);
+    --shadow-1: light-dark(rgb(15 40 50 / 0.06), rgb(0 0 0 / 0.15));
+    --shadow-2: light-dark(rgb(15 40 50 / 0.04), rgb(0 0 0 / 0.1));
     --shadow: 0 1px 2px var(--shadow-1), 0 4px 12px var(--shadow-2);
 }
 
