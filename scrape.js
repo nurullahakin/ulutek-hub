@@ -70,6 +70,7 @@ async function scrape() {
     const $ = await load("/");
     await checkHighlights($);
     const $c = await load("/iletisim");
+    const $m = await load("/yemek-liste");
 
     const org = JSON.parse($c('script[type="application/ld+json"]').first().text());
     const addr = org.address ?? {};
@@ -86,6 +87,12 @@ async function scrape() {
 
     const quickLinks = $(".quick-access .user-list-wrapper a").map((_, el) => ({ name: clean($(el).find("span").first().text()), url: abs($(el).attr("href")) }))
         .get();
+
+    // About 4 weeks of lunches; the page picks today's. Holidays have their name as the only item.
+    const menu = $m(".ym-day").map((_, el) => ({
+        date: $m(el).attr("data-date"),
+        items: $m(el).find("li").map((_, li) => clean($m(li).text())).get(),
+    })).get();
 
     const social = $(".footer-social a").map((_, el) => abs($(el).attr("href"))).get();
 
@@ -111,6 +118,7 @@ async function scrape() {
         events: cards($, "Etkinlikler"),
         ecosystem,
         quickLinks,
+        menu,
         social,
     };
 }
@@ -122,6 +130,7 @@ const problems = [];
 if (data.stats.length === 0) { problems.push("no stats"); }
 if (data.news.length === 0) { problems.push("no news"); }
 if (data.events.length === 0) { problems.push("no events"); }
+if (data.menu.length === 0) { problems.push("no lunch menu"); }
 if (problems.length) {
     console.error(`Scrape looks broken (${problems.join(", ")}); ${OUT} left unchanged.`);
     process.exitCode = 1;
@@ -129,5 +138,5 @@ if (problems.length) {
     await mkdir("data", { recursive: true });
     await writeFile(OUT + ".tmp", JSON.stringify(data, null, 4) + "\n");
     await rename(OUT + ".tmp", OUT);
-    console.log(`Wrote ${OUT}: ${data.stats.length} stats, ${data.news.length} news, ${data.events.length} events, ${data.quickLinks.length} quick links.`);
+    console.log(`Wrote ${OUT}: ${data.stats.length} stats, ${data.news.length} news, ${data.events.length} events, ${data.quickLinks.length} quick links, ${data.menu.length} lunch days.`);
 }

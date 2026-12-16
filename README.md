@@ -1,6 +1,6 @@
 # Ulutek Hub
 
-A one-page dashboard summarising [Ulutek Teknopark](https://ulutek.com.tr/) (Bursa): key numbers, upcoming events, latest news, contact details and quick links.
+A one-page dashboard summarising [Ulutek Teknopark](https://ulutek.com.tr/) (Bursa): key numbers, upcoming events, latest news, today's lunch, contact details and quick links.
 
 The data is scraped from ulutek.com.tr into `data/site.json`; the page just reads that file.
 

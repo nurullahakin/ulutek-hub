@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-16T13:46:13.938Z",
+    "scrapedAt": "2026-12-16T20:06:47.235Z",
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -148,6 +148,200 @@
         {
             "name": "Ulutek Servis Aracı Saatleri",
             "url": "https://ulutek.com.tr/ulutek-metro-hatti-servis-araci-saatleri"
+        }
+    ],
+    "menu": [
+        {
+            "date": "2026-12-07",
+            "items": [
+                "Mercimek Çorba",
+                "İskender",
+                "Karışık İçecek",
+                "Cevizli Baklava"
+            ]
+        },
+        {
+            "date": "2026-12-08",
+            "items": [
+                "Düğün Çorba",
+                "Nohut",
+                "Kıymalı Bamya",
+                "Pirinç Pilavı",
+                "Frambuazlı Cup"
+            ]
+        },
+        {
+            "date": "2026-12-09",
+            "items": [
+                "Tarhana Çorba",
+                "İzmir Köfte",
+                "Mezgit Pane",
+                "Bulgur Pilavı",
+                "Susampare"
+            ]
+        },
+        {
+            "date": "2026-12-10",
+            "items": [
+                "Tavuksuyu Çorba",
+                "Patates Yuva Kebabı",
+                "Kıymalı Taze Fasulye",
+                "Peynirli Su Böreği",
+                "Kadayıflı Muhallebi"
+            ]
+        },
+        {
+            "date": "2026-12-11",
+            "items": [
+                "Domates Çorba",
+                "Tavuk Tantuni",
+                "Patates Kızartması",
+                "Trileçe Tatlısı"
+            ]
+        },
+        {
+            "date": "2026-12-14",
+            "items": [
+                "Naneli Yoğurt Çorba",
+                "Pastırmalı Kuru Fasulye",
+                "Sütlü Kapuska",
+                "Pirinç Pilavı",
+                "Sıcak Süt Helvası"
+            ]
+        },
+        {
+            "date": "2026-12-15",
+            "items": [
+                "Brokoli Çorba",
+                "Orman Kebabı",
+                "Soslu Kanat",
+                "Bulgur Pilavı",
+                "Bisküvi Pastası"
+            ]
+        },
+        {
+            "date": "2026-12-16",
+            "items": [
+                "Ezogelin Çorba",
+                "Kadınbudu Köfte",
+                "Mantarlı Piliç Sote",
+                "Soslu Makarna",
+                "Fırın Sütlaç"
+            ]
+        },
+        {
+            "date": "2026-12-17",
+            "items": [
+                "Tavuksuyu Çorba",
+                "Patates Musakka",
+                "Yumurtalı Ispanak",
+                "Fırın Makarna",
+                "Ballı Ballım"
+            ]
+        },
+        {
+            "date": "2026-12-18",
+            "items": [
+                "Mantar Çorba",
+                "Dana Haşlama",
+                "Tavuklu Saray Sarma",
+                "Firik Pilavı",
+                "Kazandibi"
+            ]
+        },
+        {
+            "date": "2026-12-21",
+            "items": [
+                "Mercimek Çorba",
+                "Ekmek Arası Tavuk Döner",
+                "Fırın Patates",
+                "İrmik Helvası"
+            ]
+        },
+        {
+            "date": "2026-12-22",
+            "items": [
+                "İşkembe / Domates",
+                "Beyaz Soslu Nohut",
+                "Karnabahar Graten",
+                "Pirinç Pilavı",
+                "Fincan Kadayıf"
+            ]
+        },
+        {
+            "date": "2026-12-23",
+            "items": [
+                "Kremalı Sebze Çorba",
+                "İsveç Köfte",
+                "Piliç Topkapı",
+                "Erişte",
+                "Höşmerim"
+            ]
+        },
+        {
+            "date": "2026-12-24",
+            "items": [
+                "Düğün Çorba",
+                "Mevsim Türlü",
+                "Kuru Patlıcan Dolma",
+                "Patatesli Gül Böreği",
+                "Çikolatalı Puding"
+            ]
+        },
+        {
+            "date": "2026-12-25",
+            "items": [
+                "Domates Çorba",
+                "Kayseri Yağlaması",
+                "Fırın Palamut",
+                "Bulgur Pilavı",
+                "Kabak Tatlısı"
+            ]
+        },
+        {
+            "date": "2026-12-28",
+            "items": [
+                "Tavuksuyu Çorba",
+                "Güveçte Kuru Fasulye",
+                "Ispanak / Yoğurt",
+                "Pirinç Pilavı",
+                "Tulumba Tatlısı"
+            ]
+        },
+        {
+            "date": "2026-12-29",
+            "items": [
+                "Domates Çorba",
+                "Ciğer Tava",
+                "Piliç Haşlama",
+                "Bulgur Pilavı",
+                "Kalburabastı"
+            ]
+        },
+        {
+            "date": "2026-12-30",
+            "items": [
+                "Ezogelin Çorba",
+                "Patates Musakka",
+                "Lahana Topkapı",
+                "Börek",
+                "Brownie"
+            ]
+        },
+        {
+            "date": "2026-12-31",
+            "items": [
+                "Tarhana Çorba",
+                "Köfte Ekmek",
+                "Sokak Pilavı",
+                "Sütlü İrmik Tatlısı"
+            ]
+        },
+        {
+            "date": "2027-01-01",
+            "items": [
+                "Yılbaşı Tatili"
+            ]
         }
     ],
     "social": [

@@ -468,6 +468,21 @@ hr {
     opacity: 0.5;
 }
 
+/* Today's lunch: one line, if it fits. */
+
+.lunch:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 36px;
+    padding-block: 14px;
+}
+
+.lunch h2,
+.lunch p {
+    margin: 0;
+}
+
 /* Contact */
 
 .facts {
