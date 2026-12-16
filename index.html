@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ulutek Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <header class="top">
+        <a class="site-link" target="_blank" rel="noopener"><img id="logo" alt="" hidden></a>
+        <div class="intro">
+            <h1><a id="name" class="site-link" target="_blank" rel="noopener">Ulutek Teknopark</a></h1>
+            <p id="description" class="muted"></p>
+        </div>
+        <div class="side">
+            <p id="updated" class="pill"></p>
+            <a class="repo" href="https://github.com/nurullahakin/ulutek-hub" target="_blank" rel="noopener" data-icon="github"><span>GitHub</span></a>
+        </div>
+    </header>
+
+    <main class="grid">
+        <section class="wide stats" id="stats"></section>
+
+        <section class="card">
+            <h2 data-icon="calendar">Etkinlikler</h2>
+            <ul id="events" class="list"></ul>
+        </section>
+
+        <section class="card">
+            <h2 data-icon="newspaper">Haberler</h2>
+            <ul id="news" class="list"></ul>
+        </section>
+
+        <section class="card">
+            <h2 data-icon="phone">İletişim</h2>
+            <ul id="contact" class="facts"></ul>
+        </section>
+
+        <section class="card span2">
+            <h2 data-icon="zap">Hızlı Erişim</h2>
+            <ul id="quick" class="tiles"></ul>
+        </section>
+
+        <section class="card">
+            <h2 data-icon="share">Ekosistem</h2>
+            <ul id="ecosystem" class="chips"></ul>
+        </section>
+    </main>
+</body>
+</html>

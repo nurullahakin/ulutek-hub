@@ -1,0 +1,228 @@
+// Renders data/site.json (written by scrape.js) into the dashboard.
+
+const MONTHS = ["ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık"];
+const DAYS = { Mo: "Pzt", Tu: "Sal", We: "Çar", Th: "Per", Fr: "Cum", Sa: "Cmt", Su: "Paz" };
+
+// Lucide icons (ISC licence), inner SVG markup only.
+const ICONS = {
+    building: '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+    rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+    newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
+    github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+    external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
+};
+
+/** @param {keyof typeof ICONS} name */
+function icon(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = ICONS[name];
+    return svg;
+}
+
+/**
+ * @param {string} tag
+ * @param {Record<string, string>} [attrs]
+ * @param {...(Node | string | null)} children
+ */
+function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, v);
+    }
+    node.append(...children.filter((c) => c !== null));
+    return node;
+}
+
+/**
+ * @param {string | Node} content
+ * @param {string | null} url
+ */
+function link(content, url) {
+    return url ? el("a", { href: url, target: "_blank", rel: "noopener" }, content) : el("span", {}, content);
+}
+
+/**
+ * "12 Ocak 2027 Salı" -> Date (local midnight), or null.
+ * @param {string | null} s
+ */
+function parseTrDate(s) {
+    const m = s?.toLocaleLowerCase("tr").match(/^(\d{1,2}) (\S+) (\d{4})/);
+    const month = m ? MONTHS.indexOf(m[2]) : -1;
+    return month < 0 ? null : new Date(Number(m[3]), month, Number(m[1]));
+}
+
+/**
+ * "Mo 08:00-17:00 Tu 08:00-17:00 ..." -> "Pzt–Cum 08:00–17:00" when the hours are the same every day.
+ * @param {string | null} s
+ */
+function formatHours(s) {
+    const parts = [...(s ?? "").matchAll(/(\w\w) (\S+)/g)];
+    if (parts.length === 0) {
+        return null;
+    }
+    const same = parts.every((p) => p[2] === parts[0][2]);
+    if (same) {
+        const first = DAYS[parts[0][1]] ?? parts[0][1];
+        const last = DAYS[parts.at(-1)[1]] ?? parts.at(-1)[1];
+        return `${first}–${last} ${parts[0][2].replace("-", "–")}`;
+    }
+    return parts.map((p) => `${DAYS[p[1]] ?? p[1]} ${p[2]}`).join(", ");
+}
+
+/** @param {string} label */
+function statIcon(label) {
+    const l = label.toLocaleLowerCase("tr");
+    if (l.includes("kuluçka")) { return "rocket"; }
+    if (l.includes("proje")) { return "folder"; }
+    if (l.includes("personel")) { return "users"; }
+    return "building";
+}
+
+/**
+ * Days from today, as words: "bugün", "yarın", "5 gün sonra".
+ * @param {Date} date
+ * @param {Date} today
+ */
+function relative(date, today) {
+    const days = Math.round((date.getTime() - today.getTime()) / 86400000);
+    if (days === 0) { return "bugün"; }
+    if (days === 1) { return "yarın"; }
+    return `${days} gün sonra`;
+}
+
+/** @param {Date} date */
+function badge(date) {
+    return el("div", { class: "badge" },
+        el("div", { class: "d" }, String(date.getDate())),
+        el("div", { class: "m" }, date.toLocaleString("tr-TR", { month: "short" })),
+    );
+}
+
+/**
+ * @param {HTMLElement} ul
+ * @param {{ title: string, url: string, date: string | null, place: string | null }[]} events
+ */
+function renderEvents(ul, events) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const dated = events.map((e) => ({ ...e, d: parseTrDate(e.date) }));
+    // Upcoming first (soonest on top), then past (most recent on top).
+    const upcoming = dated.filter((e) => !e.d || e.d >= today).sort((a, b) => (a.d ?? 0) - (b.d ?? 0));
+    const past = dated.filter((e) => e.d && e.d < today).sort((a, b) => b.d - a.d);
+    for (const e of [...upcoming, ...past]) {
+        const isPast = past.includes(e);
+        ul.append(el("li", isPast ? { class: "past" } : {},
+            e.d ? badge(e.d) : null,
+            el("div", {},
+                link(el("span", { class: "title" }, e.title), e.url),
+                el("div", { class: "meta" }, e.place ?? "", e.d && !isPast ? el("span", { class: "when" }, relative(e.d, today)) : null),
+            ),
+        ));
+    }
+}
+
+/**
+ * @param {HTMLElement} ul
+ * @param {{ title: string, url: string, image: string | null, date: string | null }[]} news
+ */
+function renderNews(ul, news) {
+    for (const n of news) {
+        const d = parseTrDate(n.date);
+        ul.append(el("li", {},
+            n.image ? link(el("img", { class: "thumb", src: n.image, alt: "", loading: "lazy" }), n.url) : null,
+            el("div", {},
+                link(el("span", { class: "title" }, n.title), n.url),
+                el("div", { class: "meta" }, d ? d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : n.date ?? ""),
+            ),
+        ));
+    }
+}
+
+/** @param {string} url */
+function socialName(url) {
+    const host = new URL(url).hostname.replace(/^www\./, "").split(".")[0];
+    return { x: "X", linkedin: "LinkedIn", youtube: "YouTube" }[host] ?? host[0].toUpperCase() + host.slice(1);
+}
+
+/** @param {any} data */
+function render(data) {
+    document.getElementById("name").textContent = data.name;
+    document.getElementById("description").textContent = data.description;
+    if (data.logo) {
+        const logo = /** @type {HTMLImageElement} */ (document.getElementById("logo"));
+        logo.src = data.logo;
+        logo.hidden = false;
+    }
+
+    const scraped = new Date(data.scrapedAt).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" });
+    document.getElementById("updated").textContent = "Güncellendi: " + scraped;
+    for (const a of document.querySelectorAll(".site-link")) {
+        a.setAttribute("href", data.source);
+        a.setAttribute("title", new URL(data.source).hostname);
+    }
+
+    const fmt = new Intl.NumberFormat("tr-TR");
+    for (const s of data.stats) {
+        document.getElementById("stats").append(el("div", { class: "stat" },
+            icon(statIcon(s.label)),
+            el("div", {},
+                el("div", { class: "value" }, fmt.format(s.value) + "+"),
+                el("div", { class: "label" }, s.label),
+            ),
+        ));
+    }
+
+    renderEvents(document.getElementById("events"), data.events);
+    renderNews(document.getElementById("news"), data.news);
+
+    const c = data.contact;
+    const social = el("span", {}, ...data.social.flatMap((url, i) => [i ? " · " : "", link(socialName(url), url)]));
+    const facts = [
+        ["pin", c.map ? link(c.address, c.map) : c.address],
+        ["phone", link(c.phone, "tel:" + c.phone.replace(/\s/g, ""))],
+        ["mail", link(c.email, "mailto:" + c.email)],
+        ["shield", c.kep ? "KEP: " + c.kep : null],
+        ["clock", formatHours(c.hours)],
+        ["globe", social],
+    ];
+    for (const [name, value] of facts) {
+        if (value) {
+            document.getElementById("contact").append(el("li", {}, icon(name), el("div", {}, value)));
+        }
+    }
+
+    for (const q of data.quickLinks) {
+        document.getElementById("quick").append(el("li", {}, link(el("span", {}, q.name), q.url)));
+    }
+    for (const a of document.querySelectorAll("#quick a")) {
+        a.append(icon("external"));
+    }
+    for (const e of data.ecosystem) {
+        document.getElementById("ecosystem").append(el("li", {}, link(e.name, e.url)));
+    }
+}
+
+for (const h of document.querySelectorAll("[data-icon]")) {
+    h.prepend(icon(/** @type {keyof typeof ICONS} */ (h.getAttribute("data-icon"))));
+}
+
+try {
+    const res = await fetch("data/site.json", { cache: "no-cache" });
+    render(await res.json());
+} catch (err) {
+    document.querySelector("main").prepend(el("p", { class: "card wide" }, "Veri yüklenemedi: " + err.message));
+}

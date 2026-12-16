@@ -1,0 +1,408 @@
+/* Brand colours from ulutek.com.tr: primary #399FB5, secondary #076E86, coral #E9967A. */
+
+:root {
+    color-scheme: light dark;
+    --bg: #eef3f5;
+    --card: #ffffff;
+    --text: #1d2b33;
+    --muted: #64748b;
+    --line: #e2e8ec;
+    --brand: #076e86;
+    --brand-2: #399fb5;
+    --coral: #d9785a;
+    --plum: #8a5a9e;
+    --past: #a0aab4;
+    --shadow: 0 1px 2px rgb(15 40 50 / 0.06), 0 4px 12px rgb(15 40 50 / 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #161c21;
+        --card: #1f272e;
+        --text: #e3eaee;
+        --muted: #8e9ba6;
+        --line: #2c363f;
+        --brand: #5cc0d6;
+        --brand-2: #399fb5;
+        --coral: #ec9f84;
+        --plum: #c49ad6;
+        --past: #5d6873;
+        --shadow: none;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--brand);
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.muted {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* Header */
+
+.top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    padding: 20px 24px;
+    background: var(--card);
+    border-radius: 12px;
+    border-left: 4px solid var(--brand-2);
+    box-shadow: var(--shadow);
+}
+
+.top img {
+    height: 44px;
+}
+
+.top .intro {
+    flex: 1;
+}
+
+.top h1 {
+    margin: 0 0 2px;
+    font-size: 20px;
+}
+
+.top #description {
+    max-width: 75ch;
+}
+
+.pill {
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand-2) 14%, transparent);
+    color: var(--brand);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.top .side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.repo .icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* Plain-text links: always underlined so they read as links. */
+.repo span,
+.top h1 a,
+.list a .title,
+.facts a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--brand-2) 45%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.repo:hover span,
+.top h1 a:hover,
+.list a:hover .title,
+.facts a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* Grid */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.span2 {
+    grid-column: span 2;
+}
+
+@media (max-width: 960px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .span2 {
+        grid-column: auto;
+    }
+}
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.card h2 .icon {
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+    border-radius: 8px;
+    color: var(--brand);
+    background: color-mix(in srgb, var(--brand-2) 14%, transparent);
+}
+
+/* Stats */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.stat {
+    --c: var(--brand);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.stat:nth-child(2) { --c: var(--brand-2); }
+.stat:nth-child(3) { --c: var(--coral); }
+.stat:nth-child(4) { --c: var(--plum); }
+
+.stat .icon {
+    width: 44px;
+    height: 44px;
+    padding: 11px;
+    border-radius: 10px;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+.stat .value {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--c);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat .label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* News / events */
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.list .title {
+    font-weight: 500;
+}
+
+.list .meta {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.badge {
+    flex: none;
+    width: 48px;
+    padding: 5px 0;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--brand);
+    background: color-mix(in srgb, var(--brand-2) 14%, transparent);
+}
+
+.badge .d {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.badge .m {
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.when {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--coral);
+    background: color-mix(in srgb, var(--coral) 14%, transparent);
+}
+
+.list li.past .badge {
+    color: var(--past);
+    background: color-mix(in srgb, var(--past) 14%, transparent);
+}
+
+.list li.past .title {
+    color: var(--past);
+}
+
+.thumb {
+    flex: none;
+    width: 72px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--line);
+}
+
+/* Contact */
+
+.facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.facts li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.facts .icon {
+    margin-top: 2px;
+    color: var(--brand);
+}
+
+.facts a {
+    color: var(--brand);
+}
+
+/* Quick links */
+
+.tiles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+}
+
+.tiles a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    font-weight: 500;
+}
+
+.tiles a:hover {
+    border-color: var(--brand-2);
+    background: color-mix(in srgb, var(--brand-2) 8%, transparent);
+}
+
+.tiles .icon {
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+}
+
+/* Ecosystem */
+
+.chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chips a,
+.chips span {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+}
+
+.chips a:hover {
+    border-color: var(--brand-2);
+}
+
+.chips span {
+    color: var(--muted);
+}
