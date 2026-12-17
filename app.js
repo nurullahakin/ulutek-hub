@@ -29,6 +29,8 @@ const ICONS = {
     briefcase: '<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
     utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
     bus: '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
+    megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    verified: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
 };
 
@@ -235,6 +237,32 @@ function renderLunch(menu) {
     card.hidden = items.length === 0;
 }
 
+const DETAIL_ICONS = { category: "briefcase", location: "pin", since: "calendar", size: "users" };
+
+/**
+ * One tile per social account, linking to it.
+ * @param {{ platform: string, url: string, name: string, handle: string, bio: string | null, verified?: boolean, details?: { type: string, text: string }[], avatar: string, counts: { label: string, value: number }[] }[]} profiles
+ */
+function renderProfiles(profiles) {
+    const fmt = new Intl.NumberFormat("tr-TR");
+    for (const p of profiles) {
+        document.getElementById("profiles").append(el("li", {}, el("a", { href: p.url, target: "_blank", rel: "noopener", "data-platform": p.platform.toLowerCase() },
+            el("div", { class: "who" },
+                el("img", { src: p.avatar, alt: "", loading: "lazy" }),
+                el("div", {},
+                    el("div", { class: "platform" }, p.platform),
+                    el("div", { class: "name" }, p.name, p.verified ? icon("verified") : null),
+                    el("div", { class: "handle" }, "@" + p.handle),
+                ),
+            ),
+            p.bio ? el("p", { class: "bio" }, p.bio) : null,
+            p.details?.length ? el("ul", { class: "details" }, ...p.details.map((d) => el("li", {}, icon(DETAIL_ICONS[d.type] ?? "globe"), d.text))) : null,
+            p.counts.length ? el("div", { class: "counts" }, ...p.counts.map((c) => el("span", {}, el("b", {}, fmt.format(c.value)), " " + c.label))) : null,
+        )));
+    }
+    document.getElementById("social-card").hidden = profiles.length === 0;
+}
+
 /** @param {string | Date} date */
 function stamp(date) {
     return new Date(date).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" });
@@ -296,6 +324,8 @@ function render(data) {
     renderEvents(document.getElementById("events"), data.events);
     renderNews(document.getElementById("news"), data.news);
     renderLunch(data.menu ?? []);
+
+    renderProfiles(data.socialProfiles ?? []);
 
     const c = data.contact;
     const social = el("span", {}, ...data.social.flatMap((url, i) => [i ? " · " : "", link(socialName(url), url)]));
@@ -382,7 +412,8 @@ function renderHighlights(sections) {
         localStorage.setItem("statsOpen", String(open));
     });
     toggle.disabled = false;
-    document.querySelector("main").append(...cards);
+    // Before the social media section, which ends the page.
+    document.getElementById("social-hr").before(...cards);
 }
 
 for (const h of document.querySelectorAll("[data-icon]")) {

@@ -25,13 +25,13 @@ jobs:
             # Only commit real changes, not a new timestamp alone.
             - name: Commit if changed
               run: |
-                  if git diff --quiet -I '"scrapedAt"' -- data/site.json; then
+                  if git add -N data/social && git diff --quiet -I '"scrapedAt"' -- data/; then
                       echo "No changes."
                       exit 0
                   fi
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                  git add data/site.json
+                  git add data/
                   git commit -m "(chore) data: daily scrape"
                   git pull --rebase
                   git push

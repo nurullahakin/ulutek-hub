@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-17T17:13:52.308Z",
+    "scrapedAt": "2026-12-17T17:52:52.852Z",
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -354,5 +354,150 @@
         "https://www.instagram.com/ulutekteknopark/",
         "https://www.linkedin.com/company/ulutekteknopark/",
         "https://www.youtube.com/ulutekteknopark"
+    ],
+    "socialProfiles": [
+        {
+            "platform": "Facebook",
+            "url": "https://www.facebook.com/ulutekteknopark",
+            "name": "Ulutek Teknopark",
+            "handle": "ulutekteknopark",
+            "bio": "ULUTEK TEKNOLOJİ GELİŞTİRME BÖLGESİ",
+            "verified": false,
+            "details": [
+                {
+                    "type": "location",
+                    "text": "Bursa"
+                }
+            ],
+            "avatar": "data/social/facebook.jpg",
+            "counts": [
+                {
+                    "label": "Takipçi",
+                    "value": 1090
+                },
+                {
+                    "label": "Check-in",
+                    "value": 776
+                }
+            ]
+        },
+        {
+            "platform": "X",
+            "url": "https://x.com/ulutekteknopark",
+            "name": "ULUTEK Teknopark",
+            "handle": "ulutekteknopark",
+            "bio": "Gelecek İçin İnovasyon",
+            "verified": true,
+            "details": [
+                {
+                    "type": "category",
+                    "text": "Non-Governmental & Nonprofit Organization"
+                },
+                {
+                    "type": "location",
+                    "text": "Uludağ Üniversitesi BURSA"
+                },
+                {
+                    "type": "since",
+                    "text": "Katılım: Ekim 2014"
+                }
+            ],
+            "avatar": "data/social/x.jpg",
+            "counts": [
+                {
+                    "label": "Takipçi",
+                    "value": 2685
+                },
+                {
+                    "label": "Takip",
+                    "value": 270
+                },
+                {
+                    "label": "Gönderi",
+                    "value": 1912
+                }
+            ]
+        },
+        {
+            "platform": "Instagram",
+            "url": "https://www.instagram.com/ulutekteknopark/",
+            "name": "Ulutek Teknopark",
+            "handle": "ulutekteknopark",
+            "bio": "Ulutek Teknopark @ulutekpartnerim @ulutek.promer",
+            "verified": false,
+            "details": [],
+            "avatar": "data/social/instagram.jpg",
+            "counts": [
+                {
+                    "label": "Takipçi",
+                    "value": 4188
+                },
+                {
+                    "label": "Takip",
+                    "value": 302
+                },
+                {
+                    "label": "Gönderi",
+                    "value": 1346
+                }
+            ]
+        },
+        {
+            "platform": "LinkedIn",
+            "url": "https://www.linkedin.com/company/ulutekteknopark/",
+            "name": "Ulutek Teknopark",
+            "handle": "ulutekteknopark",
+            "bio": "Gelecek İçin İnovasyon",
+            "verified": false,
+            "details": [
+                {
+                    "type": "category",
+                    "text": "Non-profit Organization Management"
+                },
+                {
+                    "type": "location",
+                    "text": "Nilüfer, Bursa"
+                },
+                {
+                    "type": "since",
+                    "text": "Kuruluş: 2005"
+                },
+                {
+                    "type": "size",
+                    "text": "11-50 çalışan"
+                }
+            ],
+            "avatar": "data/social/linkedin.jpg",
+            "counts": [
+                {
+                    "label": "Takipçi",
+                    "value": 11614
+                },
+                {
+                    "label": "Çalışan",
+                    "value": 30
+                }
+            ]
+        },
+        {
+            "platform": "YouTube",
+            "url": "https://www.youtube.com/ulutekteknopark",
+            "name": "Ulutek Teknopark",
+            "handle": "UlutekTeknopark",
+            "bio": null,
+            "verified": false,
+            "details": [],
+            "avatar": "data/social/youtube.jpg",
+            "counts": [
+                {
+                    "label": "Abone",
+                    "value": 517
+                },
+                {
+                    "label": "Video",
+                    "value": 33
+                }
+            ]
+        }
     ]
 }

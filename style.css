@@ -521,6 +521,130 @@ hr {
     margin: 0;
 }
 
+/* Social media */
+
+.profiles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+/* Brand colours, lighter in dark mode where they'd be too dark to read. */
+.profiles a {
+    --c: var(--brand-2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+    background: color-mix(in srgb, var(--c) 5%, transparent);
+}
+
+.profiles [data-platform="facebook"] { --c: light-dark(#1877f2, #4c94f5); }
+.profiles [data-platform="x"] { --c: light-dark(#0f1419, #e7e9ea); }
+.profiles [data-platform="instagram"] { --c: light-dark(#d62976, #f05a9a); }
+.profiles [data-platform="linkedin"] { --c: light-dark(#0a66c2, #5aa2e8); }
+.profiles [data-platform="youtube"] { --c: light-dark(#e60000, #ff5252); }
+
+.profiles a:hover {
+    color: inherit;
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 10%, transparent);
+}
+
+.profiles .who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.profiles img {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    object-fit: cover;
+}
+
+/* LinkedIn shows company logos as squares. */
+.profiles [data-platform="linkedin"] img {
+    border-radius: 6px;
+}
+
+.profiles .platform {
+    color: var(--c);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profiles .name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+}
+
+.profiles .name .icon {
+    width: 14px;
+    height: 14px;
+    color: var(--c);
+}
+
+.profiles .details {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profiles .details li {
+    display: flex;
+    gap: 6px;
+}
+
+.profiles .details .icon {
+    width: 13px;
+    height: 13px;
+    margin-top: 2px;
+}
+
+.profiles .handle,
+.profiles .bio {
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.profiles .bio {
+    margin: 0;
+}
+
+/* One per line, pushed to the bottom so they line up across tiles. */
+.profiles .counts {
+    display: grid;
+    gap: 2px;
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.profiles .counts b {
+    color: var(--text);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
 /* Contact */
 
 .facts {
