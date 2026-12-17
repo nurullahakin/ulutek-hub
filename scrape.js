@@ -218,13 +218,21 @@ function count(text, re) {
 
 /**
  * Saves the avatar locally: Facebook's and Instagram's image links expire. Only rewrites it when it changed.
+ * If the download fails, keeps the saved one.
  * @param {string} url
  * @param {string} name File name without extension
  */
 async function saveAvatar(url, name) {
-    const res = await fetch(url, { headers: { "User-Agent": UA } });
-    if (!res.ok) {
-        throw new Error(`avatar: HTTP ${res.status}`);
+    const res = await fetch(url, { headers: { "User-Agent": UA } }).catch(() => null);
+    if (!res?.ok) {
+        for (const ext of ["jpg", "png"]) {
+            const file = `${AVATARS}/${name}.${ext}`;
+            if (await readFile(file).then(() => true, () => false)) {
+                console.warn(`${name} avatar: ${res ? "HTTP " + res.status : "no answer"}; keeping the saved one.`);
+                return file;
+            }
+        }
+        throw new Error(`avatar: ${res ? "HTTP " + res.status : "no answer"}`);
     }
     const ext = res.headers.get("content-type")?.includes("png") ? "png" : "jpg";
     const file = `${AVATARS}/${name}.${ext}`;
@@ -286,13 +294,18 @@ async function socialProfiles(social, previous) {
             continue;
         }
         try {
-            const res = await fetch(url + (src.query ?? ""), { headers: { "User-Agent": UA, "Accept-Language": "en" } });
-            if (!res.ok) {
-                throw new Error(`HTTP ${res.status}`);
+            // Rendered pages keep their meta tags, so the plain request is only the fallback for them (Instagram refuses it from GitHub).
+            const r = src.render ? await render(url, src.render) : null;
+            let html = r?.html;
+            if (!html) {
+                const res = await fetch(url + (src.query ?? ""), { headers: { "User-Agent": UA, "Accept-Language": "en" } });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                html = await res.text();
             }
-            const html = await res.text();
             const $ = cheerio.load(html);
-            const p = src.parse($, html, src.render ? await render(url, src.render) : null);
+            const p = src.parse($, html, r);
             const image = meta($, "og:image");
             if (p.verified === undefined) {
                 p.verified = previous.find((o) => o.platform === src.platform)?.verified;
