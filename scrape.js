@@ -3,6 +3,7 @@
 
 import * as cheerio from "cheerio";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { chromium } from "playwright-core";
 
 const BASE = "https://ulutek.com.tr";
 const OUT = "data/site.json";
@@ -73,16 +74,30 @@ async function addStartTimes(events) {
 // Public profile info that shows without logging in, mostly from each page's meta tags.
 const SOCIAL = [
     {
-        platform: "Facebook", host: "facebook.com",
-        /** @param {cheerio.CheerioAPI} $ */
-        parse($) {
+        platform: "Facebook", host: "facebook.com", render: /Not yet rated|recommend|\(\d+ reviews?\)/,
+        /**
+         * @param {cheerio.CheerioAPI} $
+         * @param {string} html
+         * @param {Rendered | null} r Only after JavaScript: following, category, email, reviews, badge.
+         */
+        parse($, html, r) {
             const d = meta($, "og:description");
             const [name, place] = meta($, "og:title").split(" | ").map((s) => s.trim());
             return {
                 name,
                 bio: d.split(" were here. ")[1] ?? null,
-                details: [["location", place]],
-                counts: [["Takipçi", count(d, /([\d.,]+[KMB]?) followers/)], ["Check-in", count(d, /([\d.,]+[KMB]?) were here/)]],
+                verified: r ? /"show_verified_badge_on_profile":true/.test(r.html) : undefined,
+                details: [
+                    ["category", r?.html.match(/"category_name":"([^"]+)"/)?.[1]],
+                    ["location", place],
+                    ["email", r?.text.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)?.[0]],
+                ],
+                counts: [
+                    ["Takipçi", count(d, /([\d.,]+[KMB]?) followers/)],
+                    ["Takip", r ? count(r.html, /"text":"([\d.,]+[KMB]?) following"/) : null],
+                    ["Check-in", count(d, /([\d.,]+[KMB]?) were here/)],
+                    ["Değerlendirme", r ? count(r.text, /\(([\d.,]+) reviews?\)/) : null],
+                ],
             };
         },
     },
@@ -112,15 +127,23 @@ const SOCIAL = [
         },
     },
     {
-        platform: "Instagram", host: "instagram.com",
-        parse($) {
+        platform: "Instagram", host: "instagram.com", render: "followers",
+        // Rendered counts are fresher than the meta tags; the post count is only in the meta tags.
+        parse($, html, r) {
             const d = meta($, "og:description");
             const m = meta($, "og:title").match(/^(.*) \(@([\w.]+)\)/);
-            const bio = meta($, "description").match(/on Instagram: "([\s\S]*)"$/)?.[1];
+            const metaBio = meta($, "description").match(/on Instagram: "([\s\S]*)"$/)?.[1];
+            const rendered = r?.html.match(/"biography":("(?:[^"\\]|\\.)*")/)?.[1];
+            const bio = rendered ? JSON.parse(rendered) : metaBio;
             return {
                 name: m?.[1], handle: m?.[2],
                 bio: bio ? clean(bio) : null,
-                counts: [["Takipçi", count(d, /([\d.,]+[KMB]?) Followers/)], ["Takip", count(d, /([\d.,]+[KMB]?) Following/)], ["Gönderi", count(d, /([\d.,]+[KMB]?) Posts/)]],
+                verified: r ? /"full_name":"[^"]*","is_verified":true/.test(r.html) : undefined,
+                counts: [
+                    ["Takipçi", (r && count(r.html, /"follower_count":(\d+)/)) ?? count(d, /([\d.,]+[KMB]?) Followers/)],
+                    ["Takip", (r && count(r.html, /"following_count":(\d+)/)) ?? count(d, /([\d.,]+[KMB]?) Following/)],
+                    ["Gönderi", count(d, /([\d.,]+[KMB]?) Posts/)],
+                ],
             };
         },
     },
@@ -147,14 +170,21 @@ const SOCIAL = [
         },
     },
     {
-        platform: "YouTube", host: "youtube.com", query: "?hl=en",
+        // The "about" page also has the views and join date, not only the channel page's counts.
+        platform: "YouTube", host: "youtube.com", query: "/about?hl=en",
         parse($, html) {
             const m = html.match(/"accessibilityLabel":"([\d.,]+[KMB]?) subscribers?, ([\d.,]+) videos?"/);
+            const joined = html.match(/"joinedDateText":\{"content":"Joined ([^"]+)"/)?.[1];
             return {
                 name: meta($, "og:title"),
                 handle: html.match(/"vanityChannelUrl":"[^"]*\/@([\w.-]+)"/)?.[1],
                 bio: null,
-                counts: [["Abone", m ? parseCount(m[1]) : null], ["Video", m ? parseCount(m[2]) : null]],
+                details: [["since", joined && "Katılım: " + new Date(joined).toLocaleDateString("tr-TR", { month: "long", year: "numeric" })]],
+                counts: [
+                    ["Abone", m ? parseCount(m[1]) : null],
+                    ["Video", m ? parseCount(m[2]) : null],
+                    ["Görüntülenme", count(html, /"viewCountText":"([\d.,]+[KMB]?) views?"/)],
+                ],
             };
         },
     },
@@ -207,6 +237,42 @@ async function saveAvatar(url, name) {
     return file;
 }
 
+/** @typedef {{ html: string, text: string }} Rendered */
+
+/** @type {import("playwright-core").Browser | null | undefined} */
+let browser;
+
+/**
+ * The page after its JavaScript ran, in the installed Chrome (GitHub's runners have one). Null if that fails.
+ * @param {string} url
+ * @param {string | RegExp} waitFor Text that shows once the parts we read are there
+ * @returns {Promise<Rendered | null>}
+ */
+async function render(url, waitFor) {
+    try {
+        browser ??= await chromium.launch({ channel: "chrome", headless: true });
+        const page = await browser.newPage({ locale: "en-US" });
+        try {
+            // Facebook leaves its intro out of every other load, so one more try.
+            for (let tries = 2; tries > 0; tries--) {
+                await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+                const found = await page.getByText(waitFor).first().waitFor({ timeout: 12000 }).then(() => true, () => false);
+                if (found) {
+                    break;
+                }
+            }
+            await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+            return { html: await page.content(), text: (await page.innerText("body")).replace(/\s+/g, " ") };
+        } finally {
+            await page.close();
+        }
+    } catch (err) {
+        browser ??= null;
+        console.warn(`Could not render ${url}: ${err.message.split("\n")[0]}; using the plain page.`);
+        return null;
+    }
+}
+
 /**
  * One profile per social account. A failed one keeps its last known version, so a blocked request doesn't empty its tile.
  * @param {string[]} social Profile URLs
@@ -226,8 +292,11 @@ async function socialProfiles(social, previous) {
             }
             const html = await res.text();
             const $ = cheerio.load(html);
-            const p = src.parse($, html);
+            const p = src.parse($, html, src.render ? await render(url, src.render) : null);
             const image = meta($, "og:image");
+            if (p.verified === undefined) {
+                p.verified = previous.find((o) => o.platform === src.platform)?.verified;
+            }
             if (!p.name || !image) {
                 throw new Error("profile not found");
             }
@@ -250,6 +319,7 @@ async function socialProfiles(social, previous) {
             }
         }
     }
+    await browser?.close();
     return profiles;
 }
 

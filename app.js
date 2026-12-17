@@ -237,7 +237,7 @@ function renderLunch(menu) {
     card.hidden = items.length === 0;
 }
 
-const DETAIL_ICONS = { category: "briefcase", location: "pin", since: "calendar", size: "users" };
+const DETAIL_ICONS = { category: "briefcase", location: "pin", since: "calendar", size: "users", email: "mail" };
 
 /**
  * One tile per social account, linking to it.

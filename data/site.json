@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-17T17:52:52.852Z",
+    "scrapedAt": "2026-12-17T18:12:52.978Z",
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -362,11 +362,19 @@
             "name": "Ulutek Teknopark",
             "handle": "ulutekteknopark",
             "bio": "ULUTEK TEKNOLOJİ GELİŞTİRME BÖLGESİ",
-            "verified": false,
+            "verified": true,
             "details": [
+                {
+                    "type": "category",
+                    "text": "Local business"
+                },
                 {
                     "type": "location",
                     "text": "Bursa"
+                },
+                {
+                    "type": "email",
+                    "text": "ulutek@ulutek.com.tr"
                 }
             ],
             "avatar": "data/social/facebook.jpg",
@@ -376,8 +384,16 @@
                     "value": 1090
                 },
                 {
+                    "label": "Takip",
+                    "value": 34
+                },
+                {
                     "label": "Check-in",
                     "value": 776
+                },
+                {
+                    "label": "Değerlendirme",
+                    "value": 1
                 }
             ]
         },
@@ -424,17 +440,17 @@
             "name": "Ulutek Teknopark",
             "handle": "ulutekteknopark",
             "bio": "Ulutek Teknopark @ulutekpartnerim @ulutek.promer",
-            "verified": false,
+            "verified": true,
             "details": [],
             "avatar": "data/social/instagram.jpg",
             "counts": [
                 {
                     "label": "Takipçi",
-                    "value": 4188
+                    "value": 4190
                 },
                 {
                     "label": "Takip",
-                    "value": 302
+                    "value": 292
                 },
                 {
                     "label": "Gönderi",
@@ -486,7 +502,12 @@
             "handle": "UlutekTeknopark",
             "bio": null,
             "verified": false,
-            "details": [],
+            "details": [
+                {
+                    "type": "since",
+                    "text": "Katılım: Şubat 2015"
+                }
+            ],
             "avatar": "data/social/youtube.jpg",
             "counts": [
                 {
@@ -496,6 +517,10 @@
                 {
                     "label": "Video",
                     "value": 33
+                },
+                {
+                    "label": "Görüntülenme",
+                    "value": 24059
                 }
             ]
         }
