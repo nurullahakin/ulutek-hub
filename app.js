@@ -363,15 +363,19 @@ function render(data) {
 
 /**
  * Scrolls smoothly to put `target` at the top, or as near as the page allows.
+ * With `last`, centres `target` to `last` vertically instead, if it fits.
  * If the page just got shorter, body's min-height must hold the old height, or the browser jumps; released here at the end.
  * @param {Element} target
+ * @param {Element} [last]
  */
-function scrollToTop(target) {
+function scrollToShow(target, last) {
     const { body, documentElement: root } = document;
     // From the content, as the page's own height may be held.
     const bottom = document.querySelector("main").getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(body).paddingBottom);
     const max = bottom - root.clientHeight;
-    const top = Math.max(0, Math.min(target.getBoundingClientRect().top + scrollY - 16, max));
+    const { top: from } = target.getBoundingClientRect();
+    const free = last ? root.clientHeight - (last.getBoundingClientRect().bottom - from) : 0;
+    const top = Math.max(0, Math.min(from + scrollY - Math.max(16, free / 2), max));
     const release = () => { body.style.minHeight = ""; };
     if (Math.abs(top - scrollY) < 1) {
         release();
@@ -408,7 +412,11 @@ function renderHighlights(sections) {
         const open = toggle.getAttribute("aria-expanded") !== "true";
         document.body.style.minHeight = open ? "" : document.body.offsetHeight + "px";
         setOpen(open);
-        scrollToTop(open ? cards[0] : toggle);
+        if (open) {
+            scrollToShow(cards[0], cards.at(-1));
+        } else {
+            scrollToShow(toggle);
+        }
         localStorage.setItem("statsOpen", String(open));
     });
     toggle.disabled = false;
