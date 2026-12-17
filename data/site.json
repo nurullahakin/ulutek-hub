@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-16T20:06:47.235Z",
+    "scrapedAt": "2026-12-17T16:58:31.781Z",
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -36,6 +36,20 @@
     ],
     "news": [
         {
+            "title": "ULUTEK’te Teknopark Mevzuatı ve Vergi Avantajları Ele Alındı",
+            "url": "https://ulutek.com.tr/ulutekte-teknopark-mevzuati-ve-vergi-avantajlari-ele-alindi",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-2365fd306b52.jpg",
+            "date": "17 Aralık 2026 Perşembe",
+            "place": null
+        },
+        {
+            "title": "ULUTEK 6. Geleneksel Halı Saha Futbol Turnuvası Tamamlandı: Kazanan AYEN Anadolu Parsları!",
+            "url": "https://ulutek.com.tr/ulutek-6-geleneksel-hali-saha-futbol-turnuvasi-tamamlandi-kazanan-ayen-anadolu-parslari",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-e51288f7876f.jpg",
+            "date": "16 Aralık 2026 Çarşamba",
+            "place": null
+        },
+        {
             "title": "Bursa Game Jam 2026’da Üç Günlük Heyecan Ödül Töreniyle Taçlandı",
             "url": "https://ulutek.com.tr/bursa-game-jam-2026da-uc-gunluk-heyecan-odul-toreniyle-taclandi",
             "image": "https://ulutek.com.tr//Uploads/2026/12/web-087d54fd73ad.jpg",
@@ -48,20 +62,6 @@
             "image": "https://ulutek.com.tr//Uploads/2026/12/web-0ab7a75086c1.jpg",
             "date": "09 Aralık 2026 Çarşamba",
             "place": null
-        },
-        {
-            "title": "ULUTEK’te Kuluçka Girişimleri ve Yatırımcılar Bir Araya Geldi",
-            "url": "https://ulutek.com.tr/ulutekte-kulucka-girisimleri-ve-yatirimcilar-bir-araya-geldi",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-89fe6de9.jpg",
-            "date": "30 Kasım 2026 Pazartesi",
-            "place": null
-        },
-        {
-            "title": "Bursa’nın Ar-Ge Altyapısı ULUTEK ve BUÜ İş Birliğiyle Güçleniyor",
-            "url": "https://ulutek.com.tr/bursanin-ar-ge-altyapisi-ulutek-ve-buu-is-birligiyle-gucleniyor",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-fe0ca67563ae.jpg",
-            "date": "27 Kasım 2026 Cuma",
-            "place": null
         }
     ],
     "events": [
@@ -70,6 +70,13 @@
             "url": "https://ulutek.com.tr/yeni-isgucu-ve-liderlik-modelleri-fraksiyonel-liderlikle-buyume",
             "image": "https://ulutek.com.tr//Uploads/2026/11/web-f0b090257c34.jpg",
             "date": "12 Ocak 2027 Salı",
+            "place": "Ulutek Teknopark Seminer Salonu"
+        },
+        {
+            "title": "İşletmelerin Finansal Risk Yönetimi",
+            "url": "https://ulutek.com.tr/isletmelerin-finansal-risk-yonetimi",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-43766ddc548d.jpg",
+            "date": "22 Aralık 2026 Salı",
             "place": "Ulutek Teknopark Seminer Salonu"
         },
         {
@@ -85,13 +92,6 @@
             "image": "https://ulutek.com.tr//Uploads/2026/12/web-68aa24bb4ccf.jpg",
             "date": "11 Aralık 2026 Cuma",
             "place": "Ulutek Teknopark"
-        },
-        {
-            "title": "ULUTEK Kuluçka Girişimleri & Yatırımcı Buluşmaları",
-            "url": "https://ulutek.com.tr/ulutek-kulucka-girisimleri-yatirimci-bulusmalari",
-            "image": "https://ulutek.com.tr//Uploads/2026/11/web-ca309dcc1f33.jpg",
-            "date": "30 Kasım 2026 Pazartesi",
-            "place": "Ulutek Teknopark Seminer Salonu"
         }
     ],
     "ecosystem": [
