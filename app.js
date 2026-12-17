@@ -234,6 +234,29 @@ function renderLunch(menu) {
     card.hidden = items.length === 0;
 }
 
+/** @param {string | Date} date */
+function stamp(date) {
+    return new Date(date).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" });
+}
+
+/**
+ * The data is only committed when it changed, so ask GitHub when the daily scrape last ran.
+ * @param {Element} target
+ * @param {string} scrapedAt
+ */
+async function lastChecked(target, scrapedAt) {
+    try {
+        const repo = new URL(document.getElementById("repo").getAttribute("href")).pathname;
+        const res = await fetch(`https://api.github.com/repos${repo}/actions/workflows/scrape.yml/runs?status=success&per_page=1`);
+        const run = res.ok ? (await res.json()).workflow_runs?.[0] : null;
+        if (run && new Date(run.updated_at) > new Date(scrapedAt)) {
+            tooltip(target, "Kontrol edildi: " + stamp(run.updated_at));
+        }
+    } catch (err) {
+        console.warn("Last check unavailable:", err);
+    }
+}
+
 /** @param {string} url */
 function socialName(url) {
     const host = new URL(url).hostname.replace(/^www\./, "").split(".")[0];
@@ -250,8 +273,9 @@ function render(data) {
         logo.hidden = false;
     }
 
-    const scraped = new Date(data.scrapedAt).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" });
-    document.getElementById("updated").textContent = "Güncellendi: " + scraped;
+    const updated = document.getElementById("updated");
+    updated.textContent = "Güncellendi: " + stamp(data.scrapedAt);
+    lastChecked(updated, data.scrapedAt);
     for (const a of document.querySelectorAll(".site-link")) {
         a.setAttribute("href", data.source);
         a.setAttribute("title", new URL(data.source).hostname);
