@@ -23,7 +23,7 @@ Opening `index.html` directly from disk won't work: the browser blocks loading t
 
 ## Refreshing the data
 
-A GitHub Action scrapes daily and commits `data/site.json` when something changed (Actions tab → Scrape → Run workflow to run it now). Locally, run `npm run scrape`. If the site's layout changes and the scrape comes back empty, the existing `data/site.json` is kept and the command exits with an error.
+A GitHub Action scrapes daily and commits `data/site.json` when something changed (Actions tab → Scrape → Run workflow to run it now). Locally, run `npm run scrape`. A scrape is light: 3 page requests (home, contact, lunch menu), one after another, no images. If the site's layout changes and the scrape comes back empty, the existing `data/site.json` is kept and the command exits with an error.
 
 The stats under the quick links only exist as images on the site, so they're typed by hand into `data/highlights.json`. The scrape warns when those images change.
 
