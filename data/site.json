@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-17T16:58:31.781Z",
+    "scrapedAt": "2026-12-17T17:13:52.308Z",
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -70,28 +70,32 @@
             "url": "https://ulutek.com.tr/yeni-isgucu-ve-liderlik-modelleri-fraksiyonel-liderlikle-buyume",
             "image": "https://ulutek.com.tr//Uploads/2026/11/web-f0b090257c34.jpg",
             "date": "12 Ocak 2027 Salı",
-            "place": "Ulutek Teknopark Seminer Salonu"
+            "place": "Ulutek Teknopark Seminer Salonu",
+            "time": "14:00"
         },
         {
             "title": "İşletmelerin Finansal Risk Yönetimi",
             "url": "https://ulutek.com.tr/isletmelerin-finansal-risk-yonetimi",
             "image": "https://ulutek.com.tr//Uploads/2026/12/web-43766ddc548d.jpg",
             "date": "22 Aralık 2026 Salı",
-            "place": "Ulutek Teknopark Seminer Salonu"
+            "place": "Ulutek Teknopark Seminer Salonu",
+            "time": "14:00"
         },
         {
             "title": "Ulutek Teknopark Mevzuat ve Uygulamalar Danışmanlık Toplantısı",
             "url": "https://ulutek.com.tr/ulutek-teknopark-mevzuat-ve-uygulamalar-danismanlik-toplantisi-2",
             "image": "https://ulutek.com.tr//Uploads/2026/12/web-5b65a7df.jpg",
             "date": "17 Aralık 2026 Perşembe",
-            "place": "Ulutek Teknopark Seminer Salonu"
+            "place": "Ulutek Teknopark Seminer Salonu",
+            "time": "10:30"
         },
         {
             "title": "Bursa Game Jam (BGJ)",
             "url": "https://ulutek.com.tr/bursa-game-jam-bgj",
             "image": "https://ulutek.com.tr//Uploads/2026/12/web-68aa24bb4ccf.jpg",
             "date": "11 Aralık 2026 Cuma",
-            "place": "Ulutek Teknopark"
+            "place": "Ulutek Teknopark",
+            "time": null
         }
     ],
     "ecosystem": [

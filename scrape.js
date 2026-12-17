@@ -51,6 +51,24 @@ function cards($, heading) {
 }
 
 /**
+ * Start time from the event's own page, e.g. "14:00". The site shows 00:00 when none was set.
+ * One page at a time; a failed page only loses its time.
+ * @param {{ url: string | null }[]} events
+ */
+async function addStartTimes(events) {
+    for (const e of events) {
+        e.time = null;
+        try {
+            const $ = await load(new URL(e.url).pathname);
+            const time = clean($(".rbt-course-details-list-wrapper li").filter((_, li) => clean($(li).children().first().text()) === "Başlangıç Saati").find(".rbt-feature-value").text());
+            e.time = /^\d\d:\d\d$/.test(time) && time !== "00:00" ? time : null;
+        } catch (err) {
+            console.warn(`No start time for ${e.url}: ${err.message}`);
+        }
+    }
+}
+
+/**
  * The highlight stats are typed by hand from slider images, so only check whether those images changed.
  * @param {cheerio.CheerioAPI} $
  */
@@ -124,6 +142,7 @@ async function scrape() {
 }
 
 const data = await scrape();
+await addStartTimes(data.events);
 
 // Refuse to overwrite good data with a broken scrape (site layout changed, partial page, ...).
 const problems = [];

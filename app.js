@@ -183,7 +183,7 @@ function thumb(src, url, side, className = "thumb") {
 
 /**
  * @param {HTMLElement} ul
- * @param {{ title: string, url: string, image: string | null, date: string | null, place: string | null }[]} events
+ * @param {{ title: string, url: string, image: string | null, date: string | null, time?: string | null, place: string | null }[]} events
  */
 function renderEvents(ul, events) {
     const today = new Date();
@@ -193,7 +193,8 @@ function renderEvents(ul, events) {
         .sort((a, b) => (b.d?.getTime() ?? Number.MAX_VALUE) - (a.d?.getTime() ?? Number.MAX_VALUE));
     for (const e of sorted) {
         const isPast = e.d !== null && e.d < today;
-        const info = [e.d ? formatDate(e.d) : e.date, e.place].filter(Boolean);
+        const when = [e.d ? formatDate(e.d) : e.date, e.time].filter(Boolean).join(", ");
+        const info = [when, e.place].filter(Boolean);
         ul.append(el("li", isPast ? { class: "past" } : {},
             e.image ? thumb(e.image, e.url, "left", "thumb poster") : null,
             el("div", {},
