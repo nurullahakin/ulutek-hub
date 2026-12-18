@@ -31,6 +31,7 @@ const ICONS = {
     bus: '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
     megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
     verified: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
 };
 
@@ -251,20 +252,29 @@ function renderLunch(menu) {
 }
 
 /**
- * Each person links to their digital business card.
- * @param {{ name: string, role: string, image: string | null, url: string | null }[]} team
+ * Each person links to their digital business card, or gets a Google search button if they have none.
+ * @param {"team" | "board"} id
+ * @param {{ name: string, role: string, image: string | null, url: string | null }[]} people
  */
-function renderTeam(team) {
-    for (const p of team) {
+function renderPeople(id, people) {
+    for (const p of people) {
         const person = link(el("span", { class: "name" }, p.name), p.url);
         person.append(el("span", { class: "role" }, p.role));
+        if (!p.url) {
+            // "Ulutek" tells apart people with common names.
+            const search = link(icon("search"), "https://www.google.com/search?q=" + encodeURIComponent(p.name + " Ulutek"));
+            search.className = "icon-btn";
+            search.setAttribute("aria-label", "Google'da ara: " + p.name);
+            tooltip(search, "Google'da ara", { aria: { content: null } });
+            person.append(search);
+        }
         if (p.image) {
             person.prepend(el("img", { src: p.image, alt: "", loading: "lazy" }));
             preview(person, p.image, "right");
         }
-        document.getElementById("team").append(el("li", {}, person));
+        document.getElementById(id).append(el("li", {}, person));
     }
-    document.getElementById("team-card").hidden = team.length === 0;
+    document.getElementById(id + "-card").hidden = people.length === 0;
 }
 
 const DETAIL_ICONS = { category: "briefcase", location: "pin", since: "calendar", size: "users", email: "mail" };
@@ -356,7 +366,8 @@ function render(data) {
     renderLunch(data.menu ?? []);
 
     renderProfiles(data.socialProfiles ?? []);
-    renderTeam(data.team ?? []);
+    renderPeople("team", data.team ?? []);
+    renderPeople("board", data.board ?? []);
 
     const c = data.contact;
     const social = el("span", {}, ...data.social.flatMap((url, i) => [i ? " · " : "", link(socialName(url), url)]));

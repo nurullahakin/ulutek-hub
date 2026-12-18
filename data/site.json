@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-18T17:41:03.396Z",
+    "scrapedAt": "2026-12-18T17:49:04.631Z",
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -384,6 +384,74 @@
             "role": "Bilgi İşlem Sorumlusu",
             "image": "https://ulutek.com.tr/Uploads/2026/12/byanik-999999999999.jpg",
             "url": "https://kartvizit.ulutek.com.tr/kartvizit/burak-yanik"
+        }
+    ],
+    "board": [
+        {
+            "name": "Özer MATLI",
+            "role": "Yönetim Kurulu Başkanı",
+            "image": "https://ulutek.com.tr/Uploads/2026/12/ozer-matli-3e788c6a6e97.jpg",
+            "url": null
+        },
+        {
+            "name": "Prof. Dr. Ferudun YILMAZ",
+            "role": "Yönetim Kurulu Başkan Vekili",
+            "image": "https://ulutek.com.tr/Uploads/ferudun_yilmaz_e1635707f3414387bd4c59cceec2e581.jpg",
+            "url": null
+        },
+        {
+            "name": "Prof. Dr. Zekeriyya ARI",
+            "role": "Yönetim Kurulu Üyesi",
+            "image": "https://ulutek.com.tr/Uploads/zekeriyya_ari_eb825cad12ca47538f2d6f00fcd27e01.jpg",
+            "url": null
+        },
+        {
+            "name": "Prof. Dr. Esra KARACA",
+            "role": "Yönetim Kurulu Üyesi",
+            "image": "https://ulutek.com.tr/Uploads/esra_karaca_1331a3afb2d74a139672b2f5dd0e1146.jpg",
+            "url": null
+        },
+        {
+            "name": "Prof. Dr. Recep EREN",
+            "role": "Yönetim Kurulu Üyesi",
+            "image": "https://ulutek.com.tr/Uploads/recep_eren_578c814bbafd450db96d0c5e87fc24e1.jpg",
+            "url": null
+        },
+        {
+            "name": "Doç. Dr. Murtaza CİCİOĞLU",
+            "role": "Yönetim Kurulu Üyesi",
+            "image": "https://ulutek.com.tr/Uploads/2026/12/murtaza-cicioglu-8b1ac56c5efe.jpg",
+            "url": null
+        },
+        {
+            "name": "Safa Yaşar ÇELİK",
+            "role": "Yönetim Kurulu Üyesi",
+            "image": "https://ulutek.com.tr/Uploads/2026/12/safa-yasar-celik-888d1ade0b7c.jpg",
+            "url": null
+        },
+        {
+            "name": "Abidin Şakir ÖZEN",
+            "role": "Yönetim Kurulu Üyesi",
+            "image": "https://ulutek.com.tr/Uploads/2026/12/abidin-sakir-ozen-3229b2ed1125.jpg",
+            "url": null
+        },
+        {
+            "name": "Murat ÇAĞLAR",
+            "role": "Yönetim Kurulu Üyesi",
+            "image": "https://ulutek.com.tr/Uploads/2026/12/murat-caglar-bf05a7f46fd5.jpg",
+            "url": null
+        },
+        {
+            "name": "Cüneyt TAŞKESEN",
+            "role": "Yönetim Kurulu Üyesi",
+            "image": "https://ulutek.com.tr/Uploads/2026/8/cuneyt-taskesen-71ee0e8eaec3.jpg",
+            "url": null
+        },
+        {
+            "name": "Murat İsmail Hamdi TANER",
+            "role": "Yönetim Kurulu Üyesi",
+            "image": "https://ulutek.com.tr/Uploads/2026/8/murat-ismail-hamdi-taner-cf579f2e9159.jpg",
+            "url": null
         }
     ],
     "social": [

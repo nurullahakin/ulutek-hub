@@ -54,6 +54,20 @@ function cards($, heading) {
 }
 
 /**
+ * Team and board pages share the same markup. Only the team has digital business cards to link to;
+ * the phone numbers on those are left there on purpose.
+ * @param {cheerio.CheerioAPI} $
+ */
+function people($) {
+    return $(".rbt-team").map((_, el) => ({
+        name: clean($(el).find(".title").text()),
+        role: clean($(el).find(".subtitle").text()),
+        image: abs($(el).find("img").attr("src")),
+        url: abs($(el).find("a.dk-btn").attr("href")),
+    })).get();
+}
+
+/**
  * Start time from the event's own page, e.g. "14:00". The site shows 00:00 when none was set.
  * One page at a time; a failed page only loses its time.
  * @param {{ url: string | null }[]} events
@@ -358,6 +372,7 @@ async function scrape() {
     const $c = await load("/iletisim");
     const $m = await load("/yemek-liste");
     const $t = await load("/ekibimiz");
+    const $b = await load("/yonetim-kurulu");
 
     const org = JSON.parse($c('script[type="application/ld+json"]').first().text());
     const addr = org.address ?? {};
@@ -379,14 +394,6 @@ async function scrape() {
     const menu = $m(".ym-day").map((_, el) => ({
         date: $m(el).attr("data-date"),
         items: $m(el).find("li").map((_, li) => clean($m(li).text())).get(),
-    })).get();
-
-    // Phone numbers are on the linked cards; left there on purpose.
-    const team = $t(".rbt-team").map((_, el) => ({
-        name: clean($t(el).find(".title").text()),
-        role: clean($t(el).find(".subtitle").text()),
-        image: abs($t(el).find("img").attr("src")),
-        url: abs($t(el).find("a.dk-btn").attr("href")),
     })).get();
 
     const social = $(".footer-social a").map((_, el) => abs($(el).attr("href"))).get();
@@ -414,7 +421,8 @@ async function scrape() {
         ecosystem,
         quickLinks,
         menu,
-        team,
+        team: people($t),
+        board: people($b),
         social,
     };
 }
@@ -431,6 +439,7 @@ if (data.news.length === 0) { problems.push("no news"); }
 if (data.events.length === 0) { problems.push("no events"); }
 if (data.menu.length === 0) { problems.push("no lunch menu"); }
 if (data.team.length === 0) { problems.push("no team"); }
+if (data.board.length === 0) { problems.push("no board"); }
 if (problems.length) {
     console.error(`Scrape looks broken (${problems.join(", ")}); ${OUT} left unchanged.`);
     process.exitCode = 1;
@@ -438,5 +447,5 @@ if (problems.length) {
     await mkdir("data", { recursive: true });
     await writeFile(OUT + ".tmp", JSON.stringify(data, null, 4) + "\n");
     await rename(OUT + ".tmp", OUT);
-    console.log(`Wrote ${OUT}: ${data.stats.length} stats, ${data.news.length} news, ${data.events.length} events, ${data.quickLinks.length} quick links, ${data.menu.length} lunch days, ${data.team.length} team members, ${data.socialProfiles.length} social profiles.`);
+    console.log(`Wrote ${OUT}: ${data.stats.length} stats, ${data.news.length} news, ${data.events.length} events, ${data.quickLinks.length} quick links, ${data.menu.length} lunch days, ${data.team.length} team members, ${data.board.length} board members, ${data.socialProfiles.length} social profiles.`);
 }
