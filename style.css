@@ -382,6 +382,26 @@ hr {
     background: color-mix(in srgb, var(--brand-2) 14%, transparent);
 }
 
+.card h2 .info {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-left: -6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.card h2 .info .icon {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    color: var(--muted);
+    background: none;
+}
+
 /* Stats */
 
 .stats {
@@ -597,6 +617,32 @@ hr {
 
 .people .role:not(:last-child) {
     margin-bottom: 10px;
+}
+
+/* Partners: logos, on white as some have dark text. */
+
+.partners {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+    .partners {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.partners img {
+    width: 110px;
+    height: 110px;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* At the bottom, so they line up across a row. */
+.partners .domain {
+    margin-top: auto;
+    color: var(--brand);
+    font-size: 13px;
 }
 
 /* Social media */
@@ -852,4 +898,61 @@ hr {
 
 .chips span {
     color: var(--muted);
+}
+
+/* Popup */
+
+.popup {
+    width: min(520px, 100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
+    outline: none;
+}
+
+.popup::backdrop {
+    background: rgb(0 0 0 / 0.5);
+}
+
+/* Keeps the page from scrolling behind it, without hiding the scrollbar. */
+.popup,
+.popup::backdrop {
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.popup > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 18px 24px 24px;
+}
+
+.popup h2,
+.popup p {
+    margin: 0;
+}
+
+.popup h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.popup p {
+    grid-column: 1 / -1;
+    padding-right: 6px;
+    line-height: 1.65;
+}
+
+.popup .icon-btn {
+    border-color: transparent;
+}
+
+.popup .icon-btn:not(:hover) {
+    background: none;
 }

@@ -31,6 +31,9 @@ const ICONS = {
     bus: '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
     megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
     verified: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+    pie: '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
 };
@@ -185,6 +188,30 @@ function preview(target, src, side) {
 }
 
 /**
+ * Popup with a text. Esc, the button or a click on the backdrop closes it.
+ * @param {string} title
+ * @param {string} text
+ */
+function textDialog(title, text) {
+    const close = el("button", { class: "icon-btn", type: "button", "aria-label": "Kapat" }, icon("x"));
+    // The inner box fills the dialog, so only clicks on the backdrop hit the dialog itself.
+    const dialog = el("dialog", { class: "popup", "aria-label": title, autofocus: "" }, el("div", {}, el("h2", {}, title), close, el("p", {}, text)));
+    close.addEventListener("click", () => dialog.close());
+    // Inside the dialog, as it covers everything else. Hover only: opening the dialog may focus the button.
+    tooltip(close, "Kapat", { appendTo: dialog, trigger: "mouseenter", aria: { content: null } });
+    // Must start there too: selecting text and letting go outside shouldn't close it.
+    let onBackdrop = false;
+    dialog.addEventListener("pointerdown", (e) => { onBackdrop = e.target === dialog; });
+    dialog.addEventListener("click", (e) => {
+        if (onBackdrop && e.target === dialog) {
+            dialog.close();
+        }
+    });
+    document.body.append(dialog);
+    return dialog;
+}
+
+/**
  * Linked thumbnail that shows the full image on hover.
  * @param {string} src
  * @param {string} url
@@ -275,6 +302,38 @@ function renderPeople(id, people) {
         document.getElementById(id).append(el("li", {}, person));
     }
     document.getElementById(id + "-card").hidden = people.length === 0;
+}
+
+/**
+ * @param {{ name: string, share: number, image: string | null, url: string | null }[]} partners
+ * @param {string | null} [info] Opens from an icon next to the heading
+ */
+function renderPartners(partners, info) {
+    const fmt = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 3 });
+    for (const p of partners) {
+        const partner = link(el("span", { class: "name" }, p.name), p.url);
+        partner.append(el("span", { class: "role" }, "Ortaklık payı: %" + fmt.format(p.share)));
+        if (p.url) {
+            partner.append(el("span", { class: "domain" }, new URL(p.url).hostname.replace(/^www\./, "")));
+        }
+        if (p.image) {
+            partner.prepend(el("img", { src: p.image, alt: "", loading: "lazy" }));
+        }
+        document.getElementById("partners").append(el("li", {}, partner));
+    }
+    const card = document.getElementById("partners-card");
+    card.hidden = partners.length === 0;
+    if (info) {
+        const dialog = textDialog("Ortaklarımız", info);
+        const btn = el("button", { class: "info", type: "button", "aria-label": "Bilgi", "aria-haspopup": "dialog" }, icon("info"));
+        btn.addEventListener("click", () => {
+            // Else closing gives it focus back, which shows its tooltip.
+            btn.blur();
+            dialog.showModal();
+        });
+        tooltip(btn, "Bilgi", { aria: { content: null } });
+        card.querySelector("h2").append(btn);
+    }
 }
 
 const DETAIL_ICONS = { category: "briefcase", location: "pin", since: "calendar", size: "users", email: "mail" };
@@ -368,6 +427,7 @@ function render(data) {
     renderProfiles(data.socialProfiles ?? []);
     renderPeople("team", data.team ?? []);
     renderPeople("board", data.board ?? []);
+    renderPartners(data.partners ?? [], data.partnersInfo);
 
     const c = data.contact;
     const social = el("span", {}, ...data.social.flatMap((url, i) => [i ? " · " : "", link(socialName(url), url)]));

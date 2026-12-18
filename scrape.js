@@ -68,6 +68,19 @@ function people($) {
 }
 
 /**
+ * Shareholders, with their share in percent.
+ * @param {cheerio.CheerioAPI} $
+ */
+function partners($) {
+    return $(".rbt-card").map((_, el) => ({
+        name: clean($(el).find(".rbt-card-title").text()),
+        share: Number($(el).find(".rbt-card-text").text().match(/%\s*([\d.,]+)/)?.[1].replace(",", ".") ?? NaN),
+        image: abs($(el).find("img").attr("src")),
+        url: abs($(el).find(".rbt-card-title a").attr("href")),
+    })).get().filter((p) => p.name && Number.isFinite(p.share));
+}
+
+/**
  * Start time from the event's own page, e.g. "14:00". The site shows 00:00 when none was set.
  * One page at a time; a failed page only loses its time.
  * @param {{ url: string | null }[]} events
@@ -373,6 +386,7 @@ async function scrape() {
     const $m = await load("/yemek-liste");
     const $t = await load("/ekibimiz");
     const $b = await load("/yonetim-kurulu");
+    const $p = await load("/ortaklarimiz");
 
     const org = JSON.parse($c('script[type="application/ld+json"]').first().text());
     const addr = org.address ?? {};
@@ -423,6 +437,8 @@ async function scrape() {
         menu,
         team: people($t),
         board: people($b),
+        partners: partners($p),
+        partnersInfo: clean($p(".section-title p").first().text()) || null,
         social,
     };
 }
@@ -440,6 +456,7 @@ if (data.events.length === 0) { problems.push("no events"); }
 if (data.menu.length === 0) { problems.push("no lunch menu"); }
 if (data.team.length === 0) { problems.push("no team"); }
 if (data.board.length === 0) { problems.push("no board"); }
+if (data.partners.length === 0) { problems.push("no partners"); }
 if (problems.length) {
     console.error(`Scrape looks broken (${problems.join(", ")}); ${OUT} left unchanged.`);
     process.exitCode = 1;
@@ -447,5 +464,5 @@ if (problems.length) {
     await mkdir("data", { recursive: true });
     await writeFile(OUT + ".tmp", JSON.stringify(data, null, 4) + "\n");
     await rename(OUT + ".tmp", OUT);
-    console.log(`Wrote ${OUT}: ${data.stats.length} stats, ${data.news.length} news, ${data.events.length} events, ${data.quickLinks.length} quick links, ${data.menu.length} lunch days, ${data.team.length} team members, ${data.board.length} board members, ${data.socialProfiles.length} social profiles.`);
+    console.log(`Wrote ${OUT}: ${data.stats.length} stats, ${data.news.length} news, ${data.events.length} events, ${data.quickLinks.length} quick links, ${data.menu.length} lunch days, ${data.team.length} team members, ${data.board.length} board members, ${data.partners.length} partners, ${data.socialProfiles.length} social profiles.`);
 }

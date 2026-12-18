@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-18T17:49:04.631Z",
+    "scrapedAt": "2026-12-18T18:08:33.442Z",
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -454,6 +454,33 @@
             "url": null
         }
     ],
+    "partners": [
+        {
+            "name": "Bursa Uludağ Üniversitesi",
+            "share": 51.004,
+            "image": "https://ulutek.com.tr/Uploads/ortaklik-buu-1.png",
+            "url": "https://uludag.edu.tr/"
+        },
+        {
+            "name": "Bursa Ticaret ve Sanayi Odası",
+            "share": 41.985,
+            "image": "https://ulutek.com.tr/Uploads/ortaklik-btso-1.png",
+            "url": "https://www.btso.org.tr/"
+        },
+        {
+            "name": "Bursa Büyükşehir Belediyesi",
+            "share": 6.813,
+            "image": "https://ulutek.com.tr/Uploads/ortaklik-bbb-1.png",
+            "url": "https://bursa.bel.tr/"
+        },
+        {
+            "name": "Uludağ İhracatçı Birlikleri Genel Sekreterliği",
+            "share": 0.198,
+            "image": "https://ulutek.com.tr/Uploads/ortaklik-uib-1.png",
+            "url": "https://uib.org.tr/"
+        }
+    ],
+    "partnersInfo": "ULUTEK Teknoloji Geliştirme Bölgesi Yönetici A.Ş., 08.09.2005 tarihli ve 25930 sayılı Resmî Gazete’de yayımlanan 2005/9310 sayılı Bakanlar Kurulu Kararı ile Bursa Uludağ Üniversitesi Görükle Kampüsü içerisinde kurulmuş olup ortaklık payları aşağıdaki gibidir.",
     "social": [
         "https://www.facebook.com/ulutekteknopark",
         "https://x.com/ulutekteknopark",
