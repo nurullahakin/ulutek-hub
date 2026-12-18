@@ -1,6 +1,6 @@
 # Ulutek Hub
 
-A one-page dashboard summarising [Ulutek Teknopark](https://ulutek.com.tr/) (Bursa): key numbers, social media profiles, upcoming events, latest news, today's lunch, contact details and quick links.
+A one-page dashboard summarising [Ulutek Teknopark](https://ulutek.com.tr/) (Bursa): key numbers, social media profiles, upcoming events, latest news, today's lunch, contact details, the team and quick links.
 
 The data is scraped from ulutek.com.tr into `data/site.json`; the page just reads that file.
 
@@ -23,7 +23,7 @@ Opening `index.html` directly from disk won't work: the browser blocks loading t
 
 ## Refreshing the data
 
-A GitHub Action scrapes twice a day (around 09:00 and 15:00 Turkey time) and commits `data/site.json` when something changed (Actions tab → Scrape → Run workflow to run it now). Locally, run `npm run scrape`. A scrape is light: 3 page requests (home, contact, lunch menu) plus one per listed event (4 now), plus one per social account and its avatar, one after another. Facebook and Instagram open in a headless Chrome, as some of their numbers only appear after JavaScript runs. If the site's layout changes and the scrape comes back empty, the existing `data/site.json` is kept and the command exits with an error.
+A GitHub Action scrapes twice a day (around 09:00 and 15:00 Turkey time) and commits `data/site.json` when something changed (Actions tab → Scrape → Run workflow to run it now). Locally, run `npm run scrape`. A scrape is light: 4 page requests (home, contact, lunch menu, team) plus one per listed event (4 now), plus one per social account and its avatar, one after another. Facebook and Instagram open in a headless Chrome, as some of their numbers only appear after JavaScript runs. If the site's layout changes and the scrape comes back empty, the existing `data/site.json` is kept and the command exits with an error.
 
 The stats under the quick links only exist as images on the site, so they're typed by hand into `data/highlights.json`. The scrape warns when those images change.
 

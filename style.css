@@ -521,6 +521,66 @@ hr {
     margin: 0;
 }
 
+/* Team */
+
+.team {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 960px) {
+    .team {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .team {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.team li > * {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding: 14px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--tint-line);
+    background: var(--tint);
+    text-align: center;
+}
+
+.team a:hover {
+    color: inherit;
+    border-color: var(--brand-2);
+    background: var(--tint-hover);
+}
+
+.team img {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--line);
+}
+
+.team .name {
+    font-weight: 600;
+}
+
+.team .role {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
 /* Social media */
 
 .profiles {

@@ -163,6 +163,27 @@ function formatDate(date) {
 }
 
 /**
+ * Shows the full image on hover.
+ * @param {Element} target
+ * @param {string} src
+ * @param {"left" | "right"} side Where it opens, if it fits
+ */
+function preview(target, src, side) {
+    tooltip(target, el("img", { src, alt: "", loading: "lazy" }), {
+        theme: "preview",
+        placement: side,
+        arrow: false,
+        maxWidth: "none",
+        aria: { content: null },
+        // Above or below if neither side has room; always off the window edges, even if that covers the target.
+        popperOptions: { modifiers: [
+            { name: "flip", options: { fallbackPlacements: [side === "right" ? "left" : "right", "top", "bottom"], padding: 16 } },
+            { name: "preventOverflow", options: { padding: 16, altAxis: true, tether: false } },
+        ] },
+    });
+}
+
+/**
  * Linked thumbnail that shows the full image on hover.
  * @param {string} src
  * @param {string} url
@@ -171,15 +192,7 @@ function formatDate(date) {
  */
 function thumb(src, url, side, className = "thumb") {
     const a = link(el("img", { class: className, src, alt: "", loading: "lazy" }), url);
-    tooltip(a, el("img", { src, alt: "", loading: "lazy" }), {
-        theme: "preview",
-        placement: side,
-        arrow: false,
-        maxWidth: "none",
-        aria: { content: null },
-        // Keep off the window edges.
-        popperOptions: { modifiers: [{ name: "preventOverflow", options: { padding: 16 } }] },
-    });
+    preview(a, src, side);
     return a;
 }
 
@@ -235,6 +248,23 @@ function renderLunch(menu) {
     const card = document.getElementById("lunch");
     card.querySelector("p").append(...items.flatMap((t, i) => i ? [el("span", { class: "dot" }, " · "), t] : [t]));
     card.hidden = items.length === 0;
+}
+
+/**
+ * Each person links to their digital business card.
+ * @param {{ name: string, role: string, image: string | null, url: string | null }[]} team
+ */
+function renderTeam(team) {
+    for (const p of team) {
+        const person = link(el("span", { class: "name" }, p.name), p.url);
+        person.append(el("span", { class: "role" }, p.role));
+        if (p.image) {
+            person.prepend(el("img", { src: p.image, alt: "", loading: "lazy" }));
+            preview(person, p.image, "right");
+        }
+        document.getElementById("team").append(el("li", {}, person));
+    }
+    document.getElementById("team-card").hidden = team.length === 0;
 }
 
 const DETAIL_ICONS = { category: "briefcase", location: "pin", since: "calendar", size: "users", email: "mail" };
@@ -326,6 +356,7 @@ function render(data) {
     renderLunch(data.menu ?? []);
 
     renderProfiles(data.socialProfiles ?? []);
+    renderTeam(data.team ?? []);
 
     const c = data.contact;
     const social = el("span", {}, ...data.social.flatMap((url, i) => [i ? " · " : "", link(socialName(url), url)]));

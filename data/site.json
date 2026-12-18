@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-18T17:37:55.753Z",
+    "scrapedAt": "2026-12-18T17:41:03.396Z",
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -348,6 +348,44 @@
             ]
         }
     ],
+    "team": [
+        {
+            "name": "Doç. Dr. Halil İ. AKYILDIZ",
+            "role": "Genel Müdür",
+            "image": "https://ulutek.com.tr/Uploads/2026/12/halil-ibrahim-akyildiz-6e56f21bff2b.jpg",
+            "url": "https://kartvizit.ulutek.com.tr/kartvizit/halil-ibrahim-akyildiz"
+        },
+        {
+            "name": "Mustafa KAHRAMAN",
+            "role": "Genel Müdür Yardımcısı",
+            "image": "https://ulutek.com.tr/Uploads/2025/12/mustafa-kahraman-ec3cd5833a154372a434e77d2d22c586.jpg",
+            "url": "https://kartvizit.ulutek.com.tr/kartvizit/mustafa-kahraman"
+        },
+        {
+            "name": "Esra DEMİREL",
+            "role": "İdari ve Mali İşler Sorumlusu",
+            "image": "https://ulutek.com.tr/Uploads/2025/12/esra-demirel-81a468cbb4b64ba191445b599d670b96.jpg",
+            "url": "https://kartvizit.ulutek.com.tr/kartvizit/esra-demirel"
+        },
+        {
+            "name": "Huri ELALMIŞ",
+            "role": "Kurumsal İlişkiler Sorumlusu",
+            "image": "https://ulutek.com.tr/Uploads/2026/12/huri-elalmis-c22d5aed7116.jpg",
+            "url": "https://kartvizit.ulutek.com.tr/kartvizit/huri-elalmis"
+        },
+        {
+            "name": "Handan ERDOĞRU",
+            "role": "Muhasebe Sorumlusu",
+            "image": "https://ulutek.com.tr/Uploads/2026/12/handan-erdogru-2e8b811aa41b.jpg",
+            "url": "https://kartvizit.ulutek.com.tr/kartvizit/handan-erdogru"
+        },
+        {
+            "name": "Burak YANIK",
+            "role": "Bilgi İşlem Sorumlusu",
+            "image": "https://ulutek.com.tr/Uploads/2026/12/byanik-999999999999.jpg",
+            "url": "https://kartvizit.ulutek.com.tr/kartvizit/burak-yanik"
+        }
+    ],
     "social": [
         "https://www.facebook.com/ulutekteknopark",
         "https://x.com/ulutekteknopark",
@@ -422,7 +460,7 @@
             "counts": [
                 {
                     "label": "Takipçi",
-                    "value": 2685
+                    "value": 2687
                 },
                 {
                     "label": "Takip",
@@ -430,7 +468,7 @@
                 },
                 {
                     "label": "Gönderi",
-                    "value": 1912
+                    "value": 1913
                 }
             ]
         },
@@ -446,7 +484,7 @@
             "counts": [
                 {
                     "label": "Takipçi",
-                    "value": 4190
+                    "value": 4193
                 },
                 {
                     "label": "Takip",
@@ -454,7 +492,7 @@
                 },
                 {
                     "label": "Gönderi",
-                    "value": 1346
+                    "value": 1348
                 }
             ]
         },
