@@ -233,6 +233,8 @@ function infoPopup(heading, title, sections) {
     // The inner box fills the dialog, so only clicks on the backdrop hit the dialog itself.
     const dialog = el("dialog", { class: "popup", "aria-label": title }, el("div", {}, el("h2", {}, title), close, bar, body));
     close.addEventListener("click", () => dialog.close());
+    // Back to the first tab for the next time.
+    dialog.addEventListener("close", () => bar?.firstElementChild.click());
     // Inside the dialog, as it covers everything else.
     tooltip(close, "Kapat", { appendTo: dialog, aria: { content: null } });
     // Must start there too: selecting text and letting go outside shouldn't close it.
