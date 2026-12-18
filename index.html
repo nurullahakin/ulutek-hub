@@ -14,6 +14,7 @@
             ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
     <link rel="stylesheet" href="style.css">
     <script type="module" src="app.js"></script>
 </head>
@@ -77,6 +78,22 @@
         <section id="partners-card" class="card wide" hidden>
             <h2 data-icon="pie"><a href="https://ulutek.com.tr/ortaklarimiz" target="_blank" rel="noopener">Ortaklarımız</a></h2>
             <ul id="partners" class="people partners"></ul>
+        </section>
+
+        <section class="card wide">
+            <h2 data-icon="image">Galeri</h2>
+            <div id="gallery" class="gallery">
+                <a href="images/ulutek/entrance-front.jpg" target="_blank"><img src="images/ulutek/entrance-front.jpg" alt="Ana giriş, karşıdan" loading="lazy"></a>
+                <a href="images/ulutek/parking.jpg" target="_blank"><img src="images/ulutek/parking.jpg" alt="Bina ve otopark" loading="lazy"></a>
+                <a href="images/ulutek/atrium.jpg" target="_blank"><img src="images/ulutek/atrium.jpg" alt="Binanın içi, galeri boşluğu" loading="lazy"></a>
+                <a href="images/ulutek/gate.jpg" target="_blank"><img src="images/ulutek/gate.jpg" alt="Giriş kapısı ve güvenlik kulübesi" loading="lazy"></a>
+                <a href="images/ulutek/entrance.jpg" target="_blank"><img src="images/ulutek/entrance.jpg" alt="Ana giriş" loading="lazy"></a>
+                <a href="images/ulutek/panorama-hedge.jpg" target="_blank"><img src="images/ulutek/panorama-hedge.jpg" alt="Çitin ardından binanın panoraması" loading="lazy"></a>
+                <a href="images/ulutek/garden.jpg" target="_blank"><img src="images/ulutek/garden.jpg" alt="Bahçe ve çardak" loading="lazy"></a>
+                <a href="images/ulutek/front-tall.jpg" target="_blank"><img src="images/ulutek/front-tall.jpg" alt="Çamların arasından bina, dikey" loading="lazy"></a>
+                <a href="images/ulutek/panorama.jpg" target="_blank"><img src="images/ulutek/panorama.jpg" alt="Bina ve giriş yolunun panoraması" loading="lazy"></a>
+                <a href="images/ulutek/front.jpg" target="_blank"><img src="images/ulutek/front.jpg" alt="Çamların arasından bina" loading="lazy"></a>
+            </div>
         </section>
 
         <hr class="wide">

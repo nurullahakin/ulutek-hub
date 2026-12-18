@@ -34,6 +34,7 @@ const ICONS = {
     pie: '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
 };
@@ -629,6 +630,39 @@ themeBtn.addEventListener("click", () => {
     themeBtn.setAttribute("aria-label", themeLabel());
     themeTip.then((tip) => tip?.setContent(themeLabel()));
 });
+
+// Full-screen photos. Without it, they open in a new tab.
+const PHOTOSWIPE = "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/";
+import(PHOTOSWIPE + "photoswipe-lightbox.esm.min.js").then(({ default: Lightbox }) => {
+    const lightbox = new Lightbox({
+        gallery: "#gallery",
+        children: "a",
+        pswpModule: () => import(PHOTOSWIPE + "photoswipe.esm.min.js"),
+        bgOpacity: 0.85,
+        wheelToZoom: true,
+        paddingFn: (viewport) => ({ top: 56, bottom: 32, left: viewport.x > 700 ? 72 : 12, right: viewport.x > 700 ? 72 : 12 }),
+        closeTitle: "Kapat",
+        zoomTitle: "Yakınlaştır",
+        arrowPrevTitle: "Önceki",
+        arrowNextTitle: "Sonraki",
+        errorMsg: "Fotoğraf yüklenemedi",
+    });
+    // It needs the photo's size up front; the thumbnail is the same file.
+    lightbox.addFilter("domItemData", (item, a) => {
+        const img = a.querySelector("img");
+        return { ...item, width: img.naturalWidth || 1500, height: img.naturalHeight || 1000, thumbCropped: true };
+    });
+    // Opened before the thumbnail had loaded: correct the guess.
+    lightbox.on("loadComplete", ({ content, slide }) => {
+        const { naturalWidth: w, naturalHeight: h } = content.element;
+        if (w && (w !== content.width || h !== content.height)) {
+            Object.assign(content, { width: w, height: h });
+            Object.assign(slide, { width: w, height: h });
+            slide.resize();
+        }
+    });
+    lightbox.init();
+}).catch((err) => console.warn("Photo viewer unavailable:", err));
 
 try {
     const res = await fetch("data/site.json", { cache: "no-cache" });
