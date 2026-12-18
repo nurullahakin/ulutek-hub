@@ -188,17 +188,53 @@ function preview(target, src, side) {
 }
 
 /**
- * Popup with a text. Esc, the button or a click on the backdrop closes it.
- * @param {string} title
- * @param {string} text
+ * Tab buttons that show one panel at a time.
+ * @param {{ title: string, panel: HTMLElement }[]} sections
+ * @param {() => void} onSwitch
  */
-function textDialog(title, text) {
+function tabs(sections, onSwitch) {
+    const buttons = sections.map((s) => el("button", { type: "button", role: "tab" }, s.title));
+    const select = (index) => {
+        sections.forEach((s, i) => {
+            s.panel.hidden = i !== index;
+            buttons[i].setAttribute("aria-selected", String(i === index));
+            buttons[i].tabIndex = i === index ? 0 : -1;
+        });
+        onSwitch();
+    };
+    buttons.forEach((b, i) => {
+        b.addEventListener("click", () => select(i));
+        b.addEventListener("keydown", (e) => {
+            const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (step) {
+                const next = (i + step + buttons.length) % buttons.length;
+                select(next);
+                buttons[next].focus();
+            }
+        });
+        sections[i].panel.setAttribute("role", "tabpanel");
+        sections[i].panel.setAttribute("aria-label", sections[i].title);
+    });
+    select(0);
+    return el("div", { class: "tabs", role: "tablist" }, ...buttons);
+}
+
+/**
+ * Adds an icon to a heading that opens a popup. Esc, the x or a click on the backdrop closes it.
+ * @param {Element} heading
+ * @param {string} title
+ * @param {{ title: string, panel: HTMLElement }[]} sections Shown as tabs if there are several
+ */
+function infoPopup(heading, title, sections) {
     const close = el("button", { class: "icon-btn", type: "button", "aria-label": "Kapat" }, icon("x"));
+    // Focused on open, so the keyboard scrolls it.
+    const body = el("div", { class: "body", tabindex: "-1", autofocus: "" }, ...sections.map((s) => s.panel));
+    const bar = sections.length > 1 ? tabs(sections, () => { body.scrollTop = 0; }) : null;
     // The inner box fills the dialog, so only clicks on the backdrop hit the dialog itself.
-    const dialog = el("dialog", { class: "popup", "aria-label": title, autofocus: "" }, el("div", {}, el("h2", {}, title), close, el("p", {}, text)));
+    const dialog = el("dialog", { class: "popup", "aria-label": title }, el("div", {}, el("h2", {}, title), close, bar, body));
     close.addEventListener("click", () => dialog.close());
-    // Inside the dialog, as it covers everything else. Hover only: opening the dialog may focus the button.
-    tooltip(close, "Kapat", { appendTo: dialog, trigger: "mouseenter", aria: { content: null } });
+    // Inside the dialog, as it covers everything else.
+    tooltip(close, "Kapat", { appendTo: dialog, aria: { content: null } });
     // Must start there too: selecting text and letting go outside shouldn't close it.
     let onBackdrop = false;
     dialog.addEventListener("pointerdown", (e) => { onBackdrop = e.target === dialog; });
@@ -208,7 +244,41 @@ function textDialog(title, text) {
         }
     });
     document.body.append(dialog);
-    return dialog;
+
+    const btn = el("button", { class: "info", type: "button", "aria-label": "Bilgi", "aria-haspopup": "dialog" }, icon("info"));
+    btn.addEventListener("click", () => {
+        // Else closing gives it focus back, which shows its tooltip.
+        btn.blur();
+        dialog.showModal();
+        body.scrollTop = 0;
+    });
+    tooltip(btn, "Bilgi", { aria: { content: null } });
+    heading.append(btn);
+}
+
+/**
+ * The texts about Ulutek, as tabs in one popup.
+ * @param {{ title: string, blocks: { type: "heading" | "text" | "item", text: string }[] }[]} sections
+ */
+function renderAbout(sections) {
+    const tags = { heading: "h4", text: "p", item: "li" };
+    const content = sections.map((s) => {
+        const panel = el("div", {});
+        for (const b of s.blocks) {
+            const block = el(tags[b.type], {}, b.text);
+            if (b.type !== "item") {
+                panel.append(block);
+            } else if (panel.lastElementChild?.tagName === "UL") {
+                panel.lastElementChild.append(block);
+            } else {
+                panel.append(el("ul", {}, block));
+            }
+        }
+        return { title: s.title, panel };
+    });
+    if (content.length) {
+        infoPopup(document.querySelector(".top h1"), document.getElementById("name").textContent, content);
+    }
 }
 
 /**
@@ -324,15 +394,7 @@ function renderPartners(partners, info) {
     const card = document.getElementById("partners-card");
     card.hidden = partners.length === 0;
     if (info) {
-        const dialog = textDialog("Ortaklarımız", info);
-        const btn = el("button", { class: "info", type: "button", "aria-label": "Bilgi", "aria-haspopup": "dialog" }, icon("info"));
-        btn.addEventListener("click", () => {
-            // Else closing gives it focus back, which shows its tooltip.
-            btn.blur();
-            dialog.showModal();
-        });
-        tooltip(btn, "Bilgi", { aria: { content: null } });
-        card.querySelector("h2").append(btn);
+        infoPopup(card.querySelector("h2"), "Ortaklarımız", [{ title: "Ortaklarımız", panel: el("p", {}, info) }]);
     }
 }
 
@@ -395,6 +457,7 @@ function socialName(url) {
 function render(data) {
     document.getElementById("name").textContent = data.name;
     document.getElementById("description").textContent = data.description;
+    renderAbout(data.about ?? []);
     if (data.logo) {
         const logo = /** @type {HTMLImageElement} */ (document.getElementById("logo"));
         logo.src = data.logo;

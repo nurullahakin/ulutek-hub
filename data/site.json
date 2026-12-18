@@ -3,6 +3,107 @@
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
+    "about": [
+        {
+            "title": "Hakkımızda",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "2005 yılında Bursa Uludağ Üniversitesi, Bursa Ticaret ve Sanayi Odası, Bursa Büyükşehir Belediyesi ve Uludağ İhracatçı Birlikleri ortaklığıyla Türkiye ekonomisinin öncü şehirlerinden Bursa’da kurulan ULUTEK Teknopark, Üniversite-Sanayi iş birliğiyle yüksek katma değerli ürün ve hizmetlerin ortaya çıkmasına liderlik etmektedir. Türkiye’nin öncü Teknoloji Geliştirme Bölgelerinden biri olan ULUTEK Teknopark, yaklaşık 20 Bin metrekare kapalı alanda; arge ve kuluçka ofislerinin yanısıra prototipleme merkezi, konferans ve toplantı salonları ve sosyal donatılarıyla girişimcilere tüm ihtiyaçları karşılayan güçlü bir inovasyon ekosistemi sunmaktadır. Yapay zekâ, nesnelerin interneti, artırılmış ve sanal gerçeklik gibi yenilikçi teknolojilerden, siber güvenlik, robotik, mobilite, biyoteknoloji, savunma, enerji, sağlık ve çevre teknolojilerine kadar farklı alanlarda faaliyet gösteren firmaların bir araya geldiği ULUTEK disiplinlerarası iş birliğini teşvik eden bir ekosistem sunmaktadır."
+                },
+                {
+                    "type": "text",
+                    "text": "ULUTEK Teknopark, başarıyla tamamlanmış 4.000’i aşkın proje, 2.600’ün üzerinde yenilikçi ürün ve 400’ün üzerinde fikri-sınai mülkiyet hakkına ev sahipliği yapmakta olup, 700’ü aşkın üniversite iş birliğiyle gerçekleşen proje ile üniversite-sanayi iş birliğinin merkezi konumunda bulunmaktadır. 100’ü aşkın ülkeye gerçekleştirilen teknoloji ihracatıyla ULUTEK ülkemizin ihracatında etkin bir rol oynamaktadır."
+                },
+                {
+                    "type": "text",
+                    "text": "Teknoparklardaki girişimcilere sunulan gelir ve kurumlar vergisi, KDV, personel gelir vergisi muafiyeti ve SGK prim desteği gibi önemli vergi avantajlarının yanı sıra, ULUTEK Teknopark, yürütücülüğünü üstlendiği ulusal ve uluslararası fonlarla finanse edilen projeler ve kendi geliştirdiği programlarla girişimcileri desteklemektedir."
+                },
+                {
+                    "type": "text",
+                    "text": "İştirakimiz Bursa Uludağ Üniversitesi Teknoloji Transfer Ofisi; akademik bilginin sanayiye aktarılmasını sağlamanın yanı sıra, girişimcilerin şirketleşme yolculuğuna eşlik etmekte ve fikri sınai mülkiyet haklarının tescil süreçlerine katkı sağlamaktadır. Avrupa Birliği desteğiyle yürütülen Avrupa İşletmeler Ağı projesiyle girişimciler uluslararası pazarlara açılarak iş birliği imkanları ve yatırım fırsatlarıyla buluşmaktadır. Ticaret Bakanlığı destekli ULUTEK Bilişim Kümelenmesi HİSER projesiyle, girişimcilerin uluslararasılaşmasına yönelik faaliyetler düzenlenerek, girişimcilerin küresel pazarlarda rekabet gücünün artmasına katkı sağlanmaktadır. Bursa Eskişehir Bilecik Kalkınma Ajansı (BEBKA) desteğiyle kurulan PROMER Hızlı Prototipleme Merkezi, girişimcilerin projelerinin hızla ürüne dönüşmesini sağlayarak yenilikçi projelere hayat vermektedir. ULUTEK Partnerim Platformu girişimciler ile teknoloji ve arge iş birliği arayışındaki kişi ve kurumları Ulutek güvencesiyle bir araya getirerek etkin iş birliklerine zemin hazırlamaktadır. ULUTEK Teknoloji Sahnesi ve Bursa Teknoloji Buluşmaları programları, Teknopark girişimcileriyle sanayi temsilcilerini bir araya getirerek iş birliklerini güçlendiriyor ve bölgesel kalkınmaya katkı sunmaktadır."
+                },
+                {
+                    "type": "text",
+                    "text": "Girişimcilerin uluslararası pazarlara erişimini kolaylaştırmak ve ülkemizin yüksek katma değerli ihracatına katkı sağlamak için yurt dışı ticaret heyeti ve alım heyeti programları düzenlenmekte, yurt dışı irtibat noktalarıyla girişimcilerin yurt dışında da hizmetlere erişimi kolaylaştırılmaktadır. Girişimci-yatırımcı buluşmaları, fuar organizasyonları ve ulusal yarışma paydaşlıkları gibi etkileşimi artıran faaliyetlerle, girişimcilerin networklerini geliştirmeleri ve yatırıma ulaşmalarına olanak sağlanmaktadır. ULUTEK Teknopark; üniversiteler, sanayi ve araştırma kurumları gibi paydaşlarla geliştirdiği güçlü iş birlikleri sayesinde, arge ve teknoloji ekosisteminin gelişmesinde öncü rol üstlenmektedir."
+                },
+                {
+                    "type": "text",
+                    "text": "ULUTEK Girişim Ofisi ile erken aşama girişimcilerin iş fikirlerini geliştirmeleri ve sürdürülebilir iş modellerine dönüştürmeleri için gerekli altyapı ve destek hizmetleri sağlanmakta, girişimcilerin gelişimlerini destekleyen eğitimler, seminerler ve danışmanlık programları düzenlenmekte, girişimciler arasındaki etkileşimi güçlendirmek amacıyla çeşitli sosyal etkinlikler organize edilmektedir."
+                },
+                {
+                    "type": "text",
+                    "text": "ULUTEK Teknopark, girişimcilik, inovasyon ve Ar-Ge odaklı firmaların buluşma noktası olmanın ötesinde, Bursa’nın sanayi kimliğini ve Türkiye’nin teknoloji ekosistemini güçlendiren stratejik bir merkez olarak öne çıkmakta, ülkemizin bilim, teknoloji ve yenilikçilik kapasitesini güçlendirerek sürdürülebilir kalkınmayı desteklemektedir. Bursa Uludağ Üniversitesi Görükle Kampüsü’nde, 512 bin m²’lik stratejik bir alana sahip ULUTEK Teknopark, ULUTEK HIVE vizyon projesiyle, yerli girişimcilerle uluslararası şirket ve yatırımcıları bir araya getirerek, bölgeyi global ölçekte bir teknoloji ve inovasyon üssüne dönüştürmeyi hedeflemektedir."
+                }
+            ]
+        },
+        {
+            "title": "Misyon ve Vizyon",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "text": "Misyonumuz"
+                },
+                {
+                    "type": "text",
+                    "text": "Teknoloji odaklı girişimleri destekleyerek bilgiye dayalı üretimi teşvik etmek ve üniversite-sanayi iş birliğiyle sürdürülebilir kalkınmaya katkı sunmak."
+                },
+                {
+                    "type": "heading",
+                    "text": "Vizyonumuz"
+                },
+                {
+                    "type": "text",
+                    "text": "Ülkemizin bilim, teknoloji ve yenilikçilik kapasitesini güçlendirmek amacıyla; üniversite-sanayi iş birliği ile yüksek katma değerli ürün ve hizmetlerin geliştirilmesini destekleyen, girişimcilik ve Ar-Ge ekosistemini ulusal hedefler doğrultusunda yönlendiren, sürdürülebilir kalkınmaya katkı sağlayan lider bir teknoloji geliştirme bölgesi olmak."
+                }
+            ]
+        },
+        {
+            "title": "Kalite Politikamız",
+            "blocks": [
+                {
+                    "type": "item",
+                    "text": "Müşteri memnuniyetinin sağlanmasında ve müşteri odaklılıkta gerekli özveriyi sağlamayı,"
+                },
+                {
+                    "type": "item",
+                    "text": "İnsan sağlığı ve çevreye saygıyı ön planda tutarak kalite standartlarını uygularken mümkün olan en düşük maliyetle en iyi hizmeti sunmayı,"
+                },
+                {
+                    "type": "item",
+                    "text": "Sistemimizde ve süreçlerimizde sürekli iyileştirmeyi sağlamak amacı ile eğitimleri ön planda tutarak, önce insana yatırım yapmayı,"
+                },
+                {
+                    "type": "item",
+                    "text": "Kalite amaçlarımızı; tüm kurum çalışanlarına etkin biçimde iletmeyi ve anlaşılabilir olması için iletişim kanallarını verimli kılmayı,"
+                },
+                {
+                    "type": "item",
+                    "text": "İleri teknoloji kullanan veya üreten şirketlerin oluşumunu ve büyümesini destekleyerek; Üniversite–Sanayi iş birliği konusunda projeler geliştirmeyi,"
+                },
+                {
+                    "type": "item",
+                    "text": "Yeni kaynak yaratılması amacıyla yenilikçi ileri teknoloji ve yazılım geliştirme alanlarında faaliyet gösterecek şirketlere Ar-Ge çalışmalarını yürütebilecekleri ortam ve destek sağlamayı,"
+                },
+                {
+                    "type": "item",
+                    "text": "Üniversitemizdeki bilgi birikimi ve araştırma sonuçları doğrultusunda kaynakların daha ekonomik kullanımını sağlamayı,"
+                },
+                {
+                    "type": "item",
+                    "text": "İşletmelerin teknoloji transferi konusunda gereksinimlerini karşılamayı,"
+                },
+                {
+                    "type": "item",
+                    "text": "Ülkenin, ekonomik ve teknolojik düzeyinin yükseltilmesine ve böylece ülkenin uluslararası rekabet gücünün artırılmasına katkıda bulunmayı,"
+                },
+                {
+                    "type": "item",
+                    "text": "Tüm yasa ve mevzuatlara bağlı kalarak paydaşların memnuniyetini arttıracak şekilde uygulanabilir şartları sağlama taahhüdü ile hizmet vermeyi amaçlıyoruz."
+                }
+            ]
+        }
+    ],
     "logo": "https://ulutek.com.tr/Uploads/ulutek-logo-86664d71e76c4a08b23f8f6744601a79.svg",
     "contact": {
         "address": "Görükle Mah. Üniversite-1 Cad. No:933 Bursa Uludağ Üniversitesi Görükle Kampüsü Nilüfer/BURSA, TÜRKİYE",

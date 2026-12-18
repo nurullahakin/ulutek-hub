@@ -81,6 +81,18 @@ function partners($) {
 }
 
 /**
+ * A text page: its title, then subheadings, paragraphs and list items in order.
+ * @param {cheerio.CheerioAPI} $
+ */
+function textPage($) {
+    const types = { h2: "heading", p: "text", li: "item" };
+    return {
+        title: clean($(".page-header h3").text()),
+        blocks: $(".thumb-wrapper .content").find("h2, p, li").map((_, el) => ({ type: types[el.tagName], text: clean($(el).text()) })).get().filter((b) => b.text),
+    };
+}
+
+/**
  * Start time from the event's own page, e.g. "14:00". The site shows 00:00 when none was set.
  * One page at a time; a failed page only loses its time.
  * @param {{ url: string | null }[]} events
@@ -387,6 +399,10 @@ async function scrape() {
     const $t = await load("/ekibimiz");
     const $b = await load("/yonetim-kurulu");
     const $p = await load("/ortaklarimiz");
+    const about = [];
+    for (const path of ["/hakkimizda", "/misyon-ve-vizyon", "/kalite-politikamiz"]) {
+        about.push(textPage(await load(path)));
+    }
 
     const org = JSON.parse($c('script[type="application/ld+json"]').first().text());
     const addr = org.address ?? {};
@@ -419,6 +435,7 @@ async function scrape() {
         source: BASE + "/",
         name: org.name ?? "Ulutek Teknopark",
         description: org.description ?? $('meta[name="description"]').attr("content") ?? "",
+        about,
         logo: org.logo ?? null,
         contact: {
             address: clean($c(".feather-map-pin").closest("div").parent().find("p").first().text()) || addr.streetAddress || null,
@@ -457,6 +474,7 @@ if (data.menu.length === 0) { problems.push("no lunch menu"); }
 if (data.team.length === 0) { problems.push("no team"); }
 if (data.board.length === 0) { problems.push("no board"); }
 if (data.partners.length === 0) { problems.push("no partners"); }
+if (data.about.some((s) => !s.title || s.blocks.length === 0)) { problems.push("about texts missing"); }
 if (problems.length) {
     console.error(`Scrape looks broken (${problems.join(", ")}); ${OUT} left unchanged.`);
     process.exitCode = 1;
