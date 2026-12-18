@@ -640,13 +640,26 @@ import(PHOTOSWIPE + "photoswipe-lightbox.esm.min.js").then(({ default: Lightbox 
         pswpModule: () => import(PHOTOSWIPE + "photoswipe.esm.min.js"),
         bgOpacity: 0.85,
         wheelToZoom: true,
-        paddingFn: (viewport) => ({ top: 56, bottom: 32, left: viewport.x > 700 ? 72 : 12, right: viewport.x > 700 ? 72 : 12 }),
+        paddingFn: (viewport) => ({ top: 56, bottom: 48, left: viewport.x > 700 ? 72 : 12, right: viewport.x > 700 ? 72 : 12 }),
         closeTitle: "Kapat",
         zoomTitle: "Yakınlaştır",
         arrowPrevTitle: "Önceki",
         arrowNextTitle: "Sonraki",
         errorMsg: "Fotoğraf yüklenemedi",
     });
+    // Where the photo is from, below it: the site (data-source) and the image there (data-original).
+    lightbox.on("uiRegister", () => lightbox.pswp.ui.registerElement({
+        name: "source",
+        appendTo: "root",
+        onInit: (box, pswp) => pswp.on("change", () => {
+            const { source, original } = pswp.currSlide.data.element.dataset;
+            box.replaceChildren(
+                ...(source ? ["Kaynak: ", link(new URL(source).hostname.replace(/^www\./, ""), source)] : []),
+                ...(source && original ? [" · "] : []),
+                ...(original ? [link("Orijinal görsel", original)] : []),
+            );
+        }),
+    }));
     // It needs the photo's size up front; the thumbnail is the same file.
     lightbox.addFilter("domItemData", (item, a) => {
         const img = a.querySelector("img");

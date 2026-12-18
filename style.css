@@ -694,6 +694,25 @@ hr {
     background: var(--line);
 }
 
+.pswp__source {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px 16px;
+    color: rgb(255 255 255 / 0.75);
+    font-size: 13px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.pswp__source a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    pointer-events: auto;
+}
+
 /* Social media */
 
 .profiles {
