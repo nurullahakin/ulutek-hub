@@ -694,6 +694,10 @@ hr {
     background: var(--line);
 }
 
+.pswp__img {
+    box-shadow: 0 8px 48px rgb(0 0 0 / 0.7);
+}
+
 .pswp__source {
     position: absolute;
     bottom: 0;
