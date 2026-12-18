@@ -307,9 +307,9 @@ async function socialProfiles(social, previous) {
             const $ = cheerio.load(html);
             const p = src.parse($, html, r);
             const image = meta($, "og:image");
-            if (p.verified === undefined) {
-                p.verified = previous.find((o) => o.platform === src.platform)?.verified;
-            }
+            // Rendered pages sometimes come without some parts; those keep their last known value.
+            const last = src.render ? previous.find((o) => o.platform === src.platform) : null;
+            p.verified ??= last?.verified;
             if (!p.name || !image) {
                 throw new Error("profile not found");
             }
@@ -320,9 +320,9 @@ async function socialProfiles(social, previous) {
                 handle: p.handle ?? new URL(url).pathname.split("/").filter(Boolean).at(-1),
                 bio: p.bio,
                 verified: p.verified ?? false,
-                details: (p.details ?? []).filter(([, text]) => text).map(([type, text]) => ({ type, text })),
+                details: (p.details ?? []).map(([type, text]) => ({ type, text: text || last?.details?.find((d) => d.type === type)?.text })).filter((d) => d.text),
                 avatar: await saveAvatar(image, src.platform.toLowerCase()),
-                counts: p.counts.filter(([, value]) => Number.isFinite(value)).map(([label, value]) => ({ label, value })),
+                counts: p.counts.map(([label, value]) => ({ label, value: value ?? last?.counts.find((c) => c.label === label)?.value })).filter((c) => Number.isFinite(c.value)),
             });
         } catch (err) {
             console.warn(`${src.platform}: ${err.message}; keeping the last version.`);
