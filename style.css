@@ -669,20 +669,52 @@ hr {
 
 /* Gallery */
 
+/* One row that scrolls sideways. The last visible photo is cut off, to hint at more. */
 .gallery {
+    --shown: 4.5;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 12px * (var(--shown) - 0.5)) / var(--shown));
     gap: 12px;
+    /* Room for the focus outline, which scrolling areas cut off. */
+    margin: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 4px;
+    scrollbar-width: none;
 }
 
 @media (max-width: 700px) {
     .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        --shown: 1.5;
     }
 }
 
 .gallery a {
     aspect-ratio: 4 / 3;
+    scroll-snap-align: start;
+}
+
+.gallery-nav {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.gallery-nav .icon-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+}
+
+.gallery-nav .icon-btn:first-child svg {
+    transform: rotate(90deg);
+}
+
+.gallery-nav .icon-btn:last-child svg {
+    transform: rotate(-90deg);
 }
 
 .gallery img {

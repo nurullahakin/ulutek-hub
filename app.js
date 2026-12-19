@@ -597,11 +597,87 @@ function renderHighlights(sections) {
     document.getElementById("social-hr").before(...cards);
 }
 
+/** Scrolling the row of photos: previous/next buttons in the heading, and dragging with the mouse (touch does it natively). */
+function setupGallery() {
+    const row = document.getElementById("gallery");
+    const [prev, next] = [["Önceki fotoğraflar", -1], ["Sonraki fotoğraflar", 1]].map(([label, dir]) => {
+        const btn = el("button", { class: "icon-btn", type: "button", "aria-label": label }, icon("chevron"));
+        btn.addEventListener("click", () => row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: "smooth" }));
+        return btn;
+    });
+    const update = () => {
+        prev.disabled = row.scrollLeft < 2;
+        next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 2;
+    };
+    row.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(row);
+    row.previousElementSibling.append(el("span", { class: "gallery-nav" }, prev, next));
+
+    /** @type {{ x: number, left: number, moved: boolean, lastX: number, lastTime: number, speed: number } | null} */
+    let drag = null;
+    let justDragged = false;
+    row.addEventListener("dragstart", (e) => e.preventDefault());
+    row.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button === 0) {
+            drag = { x: e.clientX, left: row.scrollLeft, moved: false, lastX: e.clientX, lastTime: e.timeStamp, speed: 0 };
+        }
+    });
+    row.addEventListener("pointermove", (e) => {
+        if (!drag) {
+            return;
+        }
+        if (!(e.buttons & 1)) { // Released outside the row, before it counted as a drag.
+            drag = null;
+            return;
+        }
+        if (!drag.moved) {
+            if (Math.abs(e.clientX - drag.x) < 6) {
+                return;
+            }
+            drag.moved = true;
+            row.setPointerCapture(e.pointerId);
+            row.style.scrollSnapType = "none";
+        }
+        row.scrollTo({ left: drag.left + drag.x - e.clientX, behavior: "instant" });
+        drag.speed = (drag.lastX - e.clientX) / Math.max(1, e.timeStamp - drag.lastTime);
+        drag.lastX = e.clientX;
+        drag.lastTime = e.timeStamp;
+    });
+    const endDrag = (e) => {
+        if (drag?.moved) {
+            justDragged = true;
+            setTimeout(() => { justDragged = false; });
+            // Glide on to the nearest photo, further after a flick.
+            const aim = row.scrollLeft + (e.timeStamp - drag.lastTime < 60 ? drag.speed * 200 : 0);
+            const stops = [...row.children].map((a) => Math.min(a.offsetLeft - row.firstElementChild.offsetLeft, row.scrollWidth - row.clientWidth));
+            const left = stops.reduce((best, s) => Math.abs(s - aim) < Math.abs(best - aim) ? s : best);
+            const snapAgain = () => { row.style.scrollSnapType = ""; };
+            if (Math.abs(left - row.scrollLeft) < 1) {
+                snapAgain();
+            } else {
+                row.addEventListener("scrollend", snapAgain, { once: true });
+                row.scrollTo({ left, behavior: "smooth" });
+            }
+        }
+        drag = null;
+    };
+    row.addEventListener("pointerup", endDrag);
+    row.addEventListener("pointercancel", endDrag);
+    // A drag shouldn't open the photo it ends on.
+    row.addEventListener("click", (e) => {
+        if (justDragged) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }
+    }, { capture: true });
+}
+
 for (const h of document.querySelectorAll("[data-icon]")) {
     h.prepend(icon(/** @type {keyof typeof ICONS} */ (h.getAttribute("data-icon"))));
 }
 
 document.getElementById("stats-toggle").append(icon("chevron"));
+setupGallery();
 
 tooltip(document.getElementById("repo"), "GitHub repo", { aria: { content: null } });
 
@@ -674,6 +750,8 @@ import(PHOTOSWIPE + "photoswipe-lightbox.esm.min.js").then(({ default: Lightbox 
             });
         },
     }));
+    // Keeps the current photo's thumbnail in view, as closing shrinks the photo into it.
+    lightbox.on("change", () => lightbox.pswp.currSlide.data.element.scrollIntoView({ behavior: "instant", block: "nearest", inline: "nearest" }));
     // It needs the photo's size up front; the thumbnail is the same file.
     lightbox.addFilter("domItemData", (item, a) => {
         const img = a.querySelector("img");
