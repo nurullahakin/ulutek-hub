@@ -563,9 +563,56 @@ hr {
     margin: 0;
 }
 
+/* A grid as one row that scrolls sideways. --shown: items that fit; the last is cut off, to hint at more. */
+
+.scroll-row:not(.as-grid) {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 12px * (var(--shown) - 0.5)) / var(--shown));
+    /* Room for the focus outline, which scrolling areas cut off. */
+    margin: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 4px;
+    scrollbar-width: none;
+    user-select: none;
+}
+
+.scroll-row > * {
+    scroll-snap-align: start;
+}
+
+.row-nav {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.row-nav .icon-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* Hidden, not removed, so the view button stays put. */
+.card:has(.as-grid) .row-nav :is(.prev, .next) {
+    visibility: hidden;
+}
+
+.row-nav .prev svg {
+    transform: rotate(90deg);
+}
+
+.row-nav .next svg {
+    transform: rotate(-90deg);
+}
+
 /* Team and board */
 
 .people {
+    --shown: 5.5;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -576,12 +623,14 @@ hr {
 
 @media (max-width: 960px) {
     .people {
+        --shown: 3.5;
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 700px) {
     .people {
+        --shown: 1.5;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -669,68 +718,22 @@ hr {
 
 /* Gallery */
 
-/* One row that scrolls sideways. The last visible photo is cut off, to hint at more. */
 .gallery {
     --shown: 4.5;
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - 12px * (var(--shown) - 0.5)) / var(--shown));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
-    /* Room for the focus outline, which scrolling areas cut off. */
-    margin: -4px;
-    padding: 4px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 4px;
-    scrollbar-width: none;
 }
 
 @media (max-width: 700px) {
     .gallery {
         --shown: 1.5;
-    }
-}
-
-.gallery.as-grid {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-@media (max-width: 700px) {
-    .gallery.as-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 .gallery a {
     aspect-ratio: 4 / 3;
-    scroll-snap-align: start;
-}
-
-.gallery-nav {
-    display: flex;
-    gap: 8px;
-    margin-left: auto;
-}
-
-.gallery-nav .icon-btn:disabled {
-    opacity: 0.35;
-    cursor: default;
-    pointer-events: none;
-}
-
-/* Hidden, not removed, so the view button stays put. */
-.card:has(.as-grid) .gallery-nav :is(.prev, .next) {
-    visibility: hidden;
-}
-
-.gallery-nav .prev svg {
-    transform: rotate(90deg);
-}
-
-.gallery-nav .next svg {
-    transform: rotate(-90deg);
 }
 
 .gallery img {

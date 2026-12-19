@@ -599,10 +599,12 @@ function renderHighlights(sections) {
     document.getElementById("social-hr").before(...cards);
 }
 
-/** Row or grid. The row scrolls with previous/next buttons in the heading, and by dragging with the mouse (touch does it natively). */
-function setupGallery() {
-    const row = document.getElementById("gallery");
-    const [prev, next] = [["Önceki fotoğraflar", -1], ["Sonraki fotoğraflar", 1]].map(([label, dir]) => {
+/**
+ * Row or grid. The row scrolls with previous/next buttons in the heading, and by dragging with the mouse (touch does it natively).
+ * @param {HTMLElement} row Follows the card's heading
+ */
+function setupRow(row) {
+    const [prev, next] = [["Önceki", -1], ["Sonraki", 1]].map(([label, dir]) => {
         const btn = el("button", { class: "icon-btn " + (dir < 0 ? "prev" : "next"), type: "button", "aria-label": label }, icon("chevron"));
         btn.addEventListener("click", () => row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: "smooth" }));
         return btn;
@@ -628,10 +630,10 @@ function setupGallery() {
     viewBtn.addEventListener("click", () => {
         const grid = !row.classList.contains("as-grid");
         setGrid(grid);
-        localStorage.setItem("galleryGrid", String(grid));
+        localStorage.setItem(row.id + "Grid", String(grid));
     });
-    row.previousElementSibling.append(el("span", { class: "gallery-nav" }, prev, next, viewBtn));
-    setGrid(localStorage.getItem("galleryGrid") === "true");
+    row.previousElementSibling.append(el("span", { class: "row-nav" }, prev, next, viewBtn));
+    setGrid(localStorage.getItem(row.id + "Grid") === "true");
 
     /** @type {{ x: number, left: number, moved: boolean, lastX: number, lastTime: number, speed: number } | null} */
     let drag = null;
@@ -667,7 +669,7 @@ function setupGallery() {
         if (drag?.moved) {
             justDragged = true;
             setTimeout(() => { justDragged = false; });
-            // Glide on to the nearest photo, further after a flick.
+            // Glide on to the nearest item, further after a flick.
             const aim = row.scrollLeft + (e.timeStamp - drag.lastTime < 60 ? drag.speed * 200 : 0);
             const stops = [...row.children].map((a) => Math.min(a.offsetLeft - row.firstElementChild.offsetLeft, row.scrollWidth - row.clientWidth));
             const left = stops.reduce((best, s) => Math.abs(s - aim) < Math.abs(best - aim) ? s : best);
@@ -683,7 +685,7 @@ function setupGallery() {
     };
     row.addEventListener("pointerup", endDrag);
     row.addEventListener("pointercancel", endDrag);
-    // A drag shouldn't open the photo it ends on.
+    // A drag shouldn't open the item it ends on.
     row.addEventListener("click", (e) => {
         if (justDragged) {
             e.preventDefault();
@@ -697,7 +699,9 @@ for (const h of document.querySelectorAll("[data-icon]")) {
 }
 
 document.getElementById("stats-toggle").append(icon("chevron"));
-setupGallery();
+for (const row of document.querySelectorAll(".scroll-row")) {
+    setupRow(/** @type {HTMLElement} */ (row));
+}
 
 tooltip(document.getElementById("repo"), "GitHub repo", { aria: { content: null } });
 
