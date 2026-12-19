@@ -35,6 +35,8 @@ const ICONS = {
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+    grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    row: '<path d="M2 3v18"/><rect width="12" height="18" x="6" y="3" rx="2"/><path d="M22 3v18"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
 };
@@ -597,11 +599,11 @@ function renderHighlights(sections) {
     document.getElementById("social-hr").before(...cards);
 }
 
-/** Scrolling the row of photos: previous/next buttons in the heading, and dragging with the mouse (touch does it natively). */
+/** Row or grid. The row scrolls with previous/next buttons in the heading, and by dragging with the mouse (touch does it natively). */
 function setupGallery() {
     const row = document.getElementById("gallery");
     const [prev, next] = [["Önceki fotoğraflar", -1], ["Sonraki fotoğraflar", 1]].map(([label, dir]) => {
-        const btn = el("button", { class: "icon-btn", type: "button", "aria-label": label }, icon("chevron"));
+        const btn = el("button", { class: "icon-btn " + (dir < 0 ? "prev" : "next"), type: "button", "aria-label": label }, icon("chevron"));
         btn.addEventListener("click", () => row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: "smooth" }));
         return btn;
     });
@@ -611,14 +613,32 @@ function setupGallery() {
     };
     row.addEventListener("scroll", update, { passive: true });
     new ResizeObserver(update).observe(row);
-    row.previousElementSibling.append(el("span", { class: "gallery-nav" }, prev, next));
+
+    // Shows the view you'd switch to, like the theme button.
+    const viewBtn = el("button", { class: "icon-btn", type: "button" });
+    const viewTip = tooltip(viewBtn, "", { hideOnClick: false, aria: { content: null } });
+    const setGrid = (/** @type {boolean} */ grid) => {
+        row.classList.toggle("as-grid", grid);
+        const label = grid ? "Tek sıra" : "Izgara";
+        viewBtn.replaceChildren(icon(grid ? "row" : "grid"));
+        viewBtn.setAttribute("aria-label", label);
+        viewTip.then((tip) => tip?.setContent(label));
+        update();
+    };
+    viewBtn.addEventListener("click", () => {
+        const grid = !row.classList.contains("as-grid");
+        setGrid(grid);
+        localStorage.setItem("galleryGrid", String(grid));
+    });
+    row.previousElementSibling.append(el("span", { class: "gallery-nav" }, prev, next, viewBtn));
+    setGrid(localStorage.getItem("galleryGrid") === "true");
 
     /** @type {{ x: number, left: number, moved: boolean, lastX: number, lastTime: number, speed: number } | null} */
     let drag = null;
     let justDragged = false;
     row.addEventListener("dragstart", (e) => e.preventDefault());
     row.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "mouse" && e.button === 0) {
+        if (e.pointerType === "mouse" && e.button === 0 && !row.classList.contains("as-grid")) {
             drag = { x: e.clientX, left: row.scrollLeft, moved: false, lastX: e.clientX, lastTime: e.timeStamp, speed: 0 };
         }
     });
