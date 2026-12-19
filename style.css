@@ -40,7 +40,7 @@ html {
 
 body {
     margin: 0;
-    padding: 24px 24px calc(5vh + 2rem);
+    padding: 24px 24px calc(10vh + 5rem);
     background: var(--bg);
     color: var(--text);
     font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
@@ -80,7 +80,7 @@ a:hover {
     align-items: center;
     gap: 20px;
     max-width: 1200px;
-    margin: 0 auto 20px;
+    margin: 0 auto 24px;
     padding: 20px 24px;
     background: var(--card);
     border-radius: 12px;
@@ -231,7 +231,7 @@ a:hover {
 .grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 16px;
+    gap: 24px;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -270,7 +270,7 @@ a:hover {
         display: grid;
         grid-template-columns: auto 1fr auto;
         gap: 12px 14px;
-        margin-bottom: 16px;
+        margin-bottom: 24px;
         padding: 16px 18px;
     }
 
@@ -323,7 +323,7 @@ a:hover {
 
 hr {
     width: 100%;
-    margin: 1rem 0;
+    margin: 0.5rem 0;
     border: 0;
     border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
 }
