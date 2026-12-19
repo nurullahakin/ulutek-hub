@@ -635,6 +635,18 @@ hr {
     }
 }
 
+/* The whole team fits side by side: nothing to scroll or switch. */
+@media (min-width: 961px) {
+    #team {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    #team-card .row-nav {
+        display: none;
+    }
+}
+
 .people li > * {
     display: flex;
     flex-direction: column;
