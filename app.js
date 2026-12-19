@@ -258,7 +258,8 @@ function infoPopup(heading, title, sections) {
         body.scrollTop = 0;
     });
     tooltip(btn, "Bilgi", { aria: { content: null } });
-    heading.append(btn);
+    // At the end, or before the row's buttons.
+    heading.insertBefore(btn, heading.querySelector(".row-nav"));
 }
 
 /**

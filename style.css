@@ -635,14 +635,20 @@ hr {
     }
 }
 
-/* The whole team fits side by side: nothing to scroll or switch. */
+/* The whole team and all partners fit side by side: nothing to scroll or switch. */
 @media (min-width: 961px) {
-    #team {
+    #team,
+    #partners {
         grid-auto-flow: row;
         grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    #team-card .row-nav {
+    #partners {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    #team-card .row-nav,
+    #partners-card .row-nav {
         display: none;
     }
 }
@@ -705,11 +711,13 @@ hr {
 /* Partners: logos, on white as some have dark text. */
 
 .partners {
+    --shown: 2.5;
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 @media (max-width: 700px) {
     .partners {
+        --shown: 1.5;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
