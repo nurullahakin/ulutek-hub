@@ -339,14 +339,19 @@ function renderNews(ul, news) {
 }
 
 /**
- * Stays hidden on days without a menu (weekends, or the data is too old).
+ * Today's menu, or Monday's on weekends. Stays hidden if there is none (e.g. the data is too old).
  * @param {{ date: string, items: string[] }[]} menu
  */
 function renderLunch(menu) {
-    const now = new Date();
-    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-    const items = menu.find((m) => m.date === today)?.items ?? [];
+    const day = new Date();
+    const daysToMonday = { 6: 2, 0: 1 }[day.getDay()] ?? 0;
+    day.setDate(day.getDate() + daysToMonday);
+    const date = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+    const items = menu.find((m) => m.date === date)?.items ?? [];
     const card = document.getElementById("lunch");
+    if (daysToMonday) {
+        card.querySelector("h2").lastChild.textContent = "Pazartesi Menüsü";
+    }
     card.querySelector("p").append(...items.flatMap((t, i) => i ? [el("span", { class: "dot" }, " · "), t] : [t]));
     card.hidden = items.length === 0;
 }
