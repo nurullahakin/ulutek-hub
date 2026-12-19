@@ -651,14 +651,23 @@ import(PHOTOSWIPE + "photoswipe-lightbox.esm.min.js").then(({ default: Lightbox 
     lightbox.on("uiRegister", () => lightbox.pswp.ui.registerElement({
         name: "source",
         appendTo: "root",
-        onInit: (box, pswp) => pswp.on("change", () => {
-            const { source, original } = pswp.currSlide.data.element.dataset;
-            box.replaceChildren(
-                ...(source ? ["Kaynak: ", link(new URL(source).hostname.replace(/^www\./, ""), source)] : []),
-                ...(source && original ? [" · "] : []),
-                ...(original ? [link("Orijinal görsel", original)] : []),
-            );
-        }),
+        onInit: (box, pswp) => {
+            /** @type {Promise<any> | undefined} */
+            let note;
+            const closeNote = () => note?.then((tip) => tip?.destroy());
+            pswp.on("close", closeNote);
+            pswp.on("change", () => {
+                closeNote();
+                const { source, original, originalNote } = pswp.currSlide.data.element.dataset;
+                const image = link("Orijinal görsel", original);
+                box.replaceChildren(
+                    ...(source ? ["Kaynak: ", link(new URL(source).hostname.replace(/^www\./, ""), source)] : []),
+                    ...(source && original ? [" · "] : []),
+                    ...(original ? [image] : []),
+                );
+                note = originalNote ? tooltip(image, originalNote, { appendTo: () => pswp.element }) : undefined;
+            });
+        },
     }));
     // It needs the photo's size up front; the thumbnail is the same file.
     lightbox.addFilter("domItemData", (item, a) => {
