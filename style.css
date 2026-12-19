@@ -771,12 +771,36 @@ hr {
 /* Social media */
 
 .profiles {
+    --shown: 3.5;
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 12px;
+}
+
+@media (max-width: 960px) {
+    .profiles {
+        --shown: 2.5;
+    }
+}
+
+@media (max-width: 700px) {
+    .profiles {
+        --shown: 1.5;
+    }
+}
+
+/* All of them fit side by side: nothing to scroll or switch. */
+@media (min-width: 1201px) {
+    .profiles.scroll-row:not(.as-grid) {
+        grid-auto-columns: minmax(0, 1fr);
+    }
+
+    #social-card .row-nav {
+        display: none;
+    }
 }
 
 /* Brand colours, lighter in dark mode where they'd be too dark to read. */
