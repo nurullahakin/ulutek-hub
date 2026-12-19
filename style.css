@@ -16,8 +16,8 @@
     --tint-hover: color-mix(in srgb, var(--brand-2) 10%, transparent);
     --tint-line: color-mix(in srgb, var(--brand-2) 15%, transparent);
     --past: light-dark(#a0aab4, #5d6873);
-    --shadow-1: light-dark(rgb(15 40 50 / 0.06), rgb(0 0 0 / 0.15));
-    --shadow-2: light-dark(rgb(15 40 50 / 0.04), rgb(0 0 0 / 0.1));
+    --shadow-1: light-dark(rgb(15 40 50 / 0.045), rgb(0 0 0 / 0.11));
+    --shadow-2: light-dark(rgb(15 40 50 / 0.03), rgb(0 0 0 / 0.075));
     --shadow: 0 1px 2px var(--shadow-1), 0 4px 12px var(--shadow-2);
 }
 
