@@ -961,9 +961,10 @@ hr {
     color: var(--brand);
 }
 
-/* Quick links */
+/* Quick links and ecosystem: same size, different shape. */
 
-.tiles {
+.tiles,
+.chips {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -972,17 +973,29 @@ hr {
     gap: 8px;
 }
 
-.tiles a {
+.tiles a,
+.chips a,
+.chips span {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 9px 12px;
-    border-radius: 8px;
+    gap: 6px;
+    min-height: 30px;
+    padding: 3px 10px;
     border: 1px solid var(--tint-line);
     background: var(--tint);
 }
 
-.tiles a:hover {
+.tiles a {
+    border-radius: 8px;
+}
+
+.chips a,
+.chips span {
+    border-radius: 999px;
+}
+
+.tiles a:hover,
+.chips a:hover {
     border-color: var(--brand-2);
     background: var(--tint-hover);
 }
@@ -1023,32 +1036,6 @@ hr {
     color: var(--text);
 }
 
-/* Ecosystem */
-
-.chips {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.chips a,
-.chips span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-}
-
-.chips a {
-    border-color: var(--tint-line);
-    background: var(--tint);
-}
-
 /* White tile: the logos are made for light backgrounds. */
 .chips img {
     width: 20px;
@@ -1058,12 +1045,10 @@ hr {
     background: #fff;
 }
 
-.chips a:hover {
-    border-color: var(--brand-2);
-    background: var(--tint-hover);
-}
-
+/* No link. */
 .chips span {
+    border-color: var(--line);
+    background: none;
     color: var(--muted);
 }
 
