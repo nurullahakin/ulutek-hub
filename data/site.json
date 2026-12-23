@@ -1,8 +1,8 @@
 {
-    "scrapedAt": "2026-12-23T12:44:48.468Z",
-    "source": "https://ulutek.com.tr/",
-    "name": "Ulutek Teknopark",
-    "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
+    "scrapedAt": "2026-12-23T17:19:45.268Z",
+    "source": "https://ulutek.com.tr/tr",
+    "name": "ULUTEK Teknopark",
+    "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa'da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
     "about": [
         {
             "title": "Hakkımızda",
@@ -104,9 +104,9 @@
             ]
         }
     ],
-    "logo": "https://ulutek.com.tr/Uploads/ulutek-logo-86664d71e76c4a08b23f8f6744601a79.svg",
+    "logo": "https://ulutek.com.tr/logo/ulutek-logo.svg",
     "contact": {
-        "address": "Görükle Mah. Üniversite-1 Cad. No:933 Bursa Uludağ Üniversitesi Görükle Kampüsü Nilüfer/BURSA, TÜRKİYE",
+        "address": "Görükle Mah. Üniversite-1 Cad. No:933 (Bursa Uludağ Üniversitesi Görükle Kampüsü) 16059 Nilüfer / Bursa",
         "phone": "+90 224 280 84 00",
         "email": "ulutek@ulutek.com.tr",
         "kep": "ulutek@hs03.kep.tr",
@@ -138,29 +138,29 @@
     "news": [
         {
             "title": "ULUTEK’te İşletmelerin Finansal Risk Yönetimi Ele Alındı",
-            "url": "https://ulutek.com.tr/ulutekte-isletmelerin-finansal-risk-yonetimi-ele-alindi",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-dbe81a811887.jpg",
+            "url": "https://ulutek.com.tr/tr/haberler/ulutekte-isletmelerin-finansal-risk-yonetimi-ele-alindi",
+            "image": "https://ulutek.com.tr/medya/2026/12/web-dbe81a811887-b96400e8-768.jpg",
             "date": "23 Aralık 2026 Çarşamba",
             "place": null
         },
         {
             "title": "ULUTEK’te Teknopark Mevzuatı ve Vergi Avantajları Ele Alındı",
-            "url": "https://ulutek.com.tr/ulutekte-teknopark-mevzuati-ve-vergi-avantajlari-ele-alindi",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-2365fd306b52.jpg",
+            "url": "https://ulutek.com.tr/tr/haberler/ulutekte-teknopark-mevzuati-ve-vergi-avantajlari-ele-alindi",
+            "image": "https://ulutek.com.tr/medya/2026/12/web-2365fd306b52-7fa28e84-768.jpg",
             "date": "17 Aralık 2026 Perşembe",
             "place": null
         },
         {
             "title": "Bursa’nın Teknoloji Ekosistemi Bu Kez Yeşil Sahada Buluştu",
-            "url": "https://ulutek.com.tr/bursanin-teknoloji-ekosistemi-bu-kez-yesil-sahada-bulustu",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-a182303ee0b7.jpg",
+            "url": "https://ulutek.com.tr/tr/haberler/bursanin-teknoloji-ekosistemi-bu-kez-yesil-sahada-bulustu",
+            "image": "https://ulutek.com.tr/medya/2026/12/web-a182303ee0b7-2237bff3-768.jpg",
             "date": "16 Aralık 2026 Çarşamba",
             "place": null
         },
         {
             "title": "Bursa Game Jam 2026’da Üç Günlük Heyecan Ödül Töreniyle Taçlandı",
-            "url": "https://ulutek.com.tr/bursa-game-jam-2026da-uc-gunluk-heyecan-odul-toreniyle-taclandi",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-087d54fd73ad.jpg",
+            "url": "https://ulutek.com.tr/tr/haberler/bursa-game-jam-2026da-uc-gunluk-heyecan-odul-toreniyle-taclandi",
+            "image": "https://ulutek.com.tr/medya/2026/12/web-087d54fd73ad-f5277599-768.jpg",
             "date": "15 Aralık 2026 Salı",
             "place": null
         }
@@ -168,35 +168,27 @@
     "events": [
         {
             "title": "Yeni İşgücü ve Liderlik Modelleri: Fraksiyonel Liderlikle Büyüme",
-            "url": "https://ulutek.com.tr/yeni-isgucu-ve-liderlik-modelleri-fraksiyonel-liderlikle-buyume",
-            "image": "https://ulutek.com.tr//Uploads/2026/11/web-f0b090257c34.jpg",
+            "url": "https://ulutek.com.tr/tr/etkinlikler/yeni-isgucu-ve-liderlik-modelleri-fraksiyonel-liderlikle-buyume",
+            "image": "https://ulutek.com.tr/medya/2026/12/web-f0b090257c34-77289621-768.jpg",
             "date": "12 Ocak 2027 Salı",
-            "place": "Ulutek Teknopark Seminer Salonu",
-            "time": "14:00"
+            "time": "14:00",
+            "place": null
         },
         {
             "title": "İşletmelerin Finansal Risk Yönetimi",
-            "url": "https://ulutek.com.tr/isletmelerin-finansal-risk-yonetimi",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-43766ddc548d.jpg",
+            "url": "https://ulutek.com.tr/tr/etkinlikler/isletmelerin-finansal-risk-yonetimi",
+            "image": "https://ulutek.com.tr/medya/2026/12/web-43766ddc548d-33f6c19c-480.jpg",
             "date": "22 Aralık 2026 Salı",
-            "place": "Ulutek Teknopark Seminer Salonu",
-            "time": "14:00"
+            "time": "14:00",
+            "place": null
         },
         {
             "title": "Ulutek Teknopark Mevzuat ve Uygulamalar Danışmanlık Toplantısı",
-            "url": "https://ulutek.com.tr/ulutek-teknopark-mevzuat-ve-uygulamalar-danismanlik-toplantisi-2",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-5b65a7df.jpg",
+            "url": "https://ulutek.com.tr/tr/etkinlikler/ulutek-teknopark-mevzuat-ve-uygulamalar-danismanlik-toplantisi-2",
+            "image": "https://ulutek.com.tr/medya/2026/12/web-5b65a7df-9fbe8bb2-480.jpg",
             "date": "17 Aralık 2026 Perşembe",
-            "place": "Ulutek Teknopark Seminer Salonu",
-            "time": "10:30"
-        },
-        {
-            "title": "Bursa Game Jam (BGJ)",
-            "url": "https://ulutek.com.tr/bursa-game-jam-bgj",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-68aa24bb4ccf.jpg",
-            "date": "11 Aralık 2026 Cuma",
-            "place": "Ulutek Teknopark",
-            "time": null
+            "time": "10:30",
+            "place": null
         }
     ],
     "ecosystem": [
@@ -248,11 +240,11 @@
         },
         {
             "name": "Yemek Listesi",
-            "url": "https://ulutek.com.tr/yemek-liste"
+            "url": "https://ulutek.com.tr/tr/yemek-liste"
         },
         {
-            "name": "Ulutek Servis Aracı Saatleri",
-            "url": "https://ulutek.com.tr/ulutek-metro-hatti-servis-araci-saatleri"
+            "name": "Ulutek-Metro Hattı Servis Aracı Saatleri",
+            "url": "https://ulutek.com.tr/tr/ulutek-metro-hatti-servis-araci-saatleri"
         }
     ],
     "menu": [
@@ -453,105 +445,105 @@
         {
             "name": "Doç. Dr. Halil İ. AKYILDIZ",
             "role": "Genel Müdür",
-            "image": "https://ulutek.com.tr/Uploads/2026/12/halil-ibrahim-akyildiz-6e56f21bff2b.jpg",
-            "url": "https://kartvizit.ulutek.com.tr/kartvizit/halil-ibrahim-akyildiz"
+            "image": "https://ulutek.com.tr/medya/2026/12/halil-ibrahim-akyildiz-6e56f21bff2b-c9fedec4-480.jpg",
+            "url": "https://ulutek.link/hakyildiz"
         },
         {
             "name": "Mustafa KAHRAMAN",
             "role": "Genel Müdür Yardımcısı",
-            "image": "https://ulutek.com.tr/Uploads/2025/12/mustafa-kahraman-ec3cd5833a154372a434e77d2d22c586.jpg",
-            "url": "https://kartvizit.ulutek.com.tr/kartvizit/mustafa-kahraman"
+            "image": "https://ulutek.com.tr/medya/2026/11/mustafa-kahraman-ec3cd5833a154372a434e77d2d22c586-e3c772f4-480.jpg",
+            "url": "https://ulutek.link/mkahraman"
         },
         {
             "name": "Esra DEMİREL",
             "role": "İdari ve Mali İşler Sorumlusu",
-            "image": "https://ulutek.com.tr/Uploads/2025/12/esra-demirel-81a468cbb4b64ba191445b599d670b96.jpg",
-            "url": "https://kartvizit.ulutek.com.tr/kartvizit/esra-demirel"
+            "image": "https://ulutek.com.tr/medya/2026/11/esra-demirel-81a468cbb4b64ba191445b599d670b96-32e51824-480.jpg",
+            "url": "https://ulutek.link/edemirel"
         },
         {
             "name": "Huri ELALMIŞ",
             "role": "Kurumsal İlişkiler Sorumlusu",
-            "image": "https://ulutek.com.tr/Uploads/2026/12/huri-elalmis-c22d5aed7116.jpg",
-            "url": "https://kartvizit.ulutek.com.tr/kartvizit/huri-elalmis"
+            "image": "https://ulutek.com.tr/medya/2026/12/huri-elalmis-c22d5aed7116-c12c6fc4-480.jpg",
+            "url": "https://ulutek.link/helalmis"
         },
         {
             "name": "Handan ERDOĞRU",
             "role": "Muhasebe Sorumlusu",
-            "image": "https://ulutek.com.tr/Uploads/2026/12/handan-erdogru-2e8b811aa41b.jpg",
-            "url": "https://kartvizit.ulutek.com.tr/kartvizit/handan-erdogru"
+            "image": "https://ulutek.com.tr/medya/2026/12/handan-erdogru-2e8b811aa41b-51daa01e-480.jpg",
+            "url": "https://ulutek.link/herdogru"
         },
         {
             "name": "Burak YANIK",
             "role": "Bilgi İşlem Sorumlusu",
-            "image": "https://ulutek.com.tr/Uploads/2026/12/byanik-999999999999.jpg",
-            "url": "https://kartvizit.ulutek.com.tr/kartvizit/burak-yanik"
+            "image": "https://ulutek.com.tr/medya/2026/12/byanik-999999999999-d5b9f92d-480.jpg",
+            "url": "https://ulutek.link/byanik"
         }
     ],
     "board": [
         {
             "name": "Özer MATLI",
             "role": "Yönetim Kurulu Başkanı",
-            "image": "https://ulutek.com.tr/Uploads/2026/12/ozer-matli-3e788c6a6e97.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/12/ozer-matli-3e788c6a6e97-c5137624-480.jpg",
             "url": null
         },
         {
             "name": "Prof. Dr. Ferudun YILMAZ",
             "role": "Yönetim Kurulu Başkan Vekili",
-            "image": "https://ulutek.com.tr/Uploads/ferudun_yilmaz_e1635707f3414387bd4c59cceec2e581.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/11/ferudun-yilmaz-e1635707f3414387bd4c59cceec2e581-ef68152a-480.jpg",
             "url": null
         },
         {
             "name": "Prof. Dr. Zekeriyya ARI",
             "role": "Yönetim Kurulu Üyesi",
-            "image": "https://ulutek.com.tr/Uploads/zekeriyya_ari_eb825cad12ca47538f2d6f00fcd27e01.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/11/zekeriyya-ari-eb825cad12ca47538f2d6f00fcd27e01-c35b6cf5-480.jpg",
             "url": null
         },
         {
             "name": "Prof. Dr. Esra KARACA",
             "role": "Yönetim Kurulu Üyesi",
-            "image": "https://ulutek.com.tr/Uploads/esra_karaca_1331a3afb2d74a139672b2f5dd0e1146.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/11/esra-karaca-1331a3afb2d74a139672b2f5dd0e1146-c75fba40-480.jpg",
             "url": null
         },
         {
             "name": "Prof. Dr. Recep EREN",
             "role": "Yönetim Kurulu Üyesi",
-            "image": "https://ulutek.com.tr/Uploads/recep_eren_578c814bbafd450db96d0c5e87fc24e1.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/11/recep-eren-578c814bbafd450db96d0c5e87fc24e1-cfe2015c-480.jpg",
             "url": null
         },
         {
             "name": "Doç. Dr. Murtaza CİCİOĞLU",
             "role": "Yönetim Kurulu Üyesi",
-            "image": "https://ulutek.com.tr/Uploads/2026/12/murtaza-cicioglu-8b1ac56c5efe.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/12/murtaza-cicioglu-8b1ac56c5efe-68516c2f-480.jpg",
             "url": null
         },
         {
             "name": "Safa Yaşar ÇELİK",
             "role": "Yönetim Kurulu Üyesi",
-            "image": "https://ulutek.com.tr/Uploads/2026/12/safa-yasar-celik-888d1ade0b7c.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/12/safa-yasar-celik-888d1ade0b7c-2bbd2c42-480.jpg",
             "url": null
         },
         {
             "name": "Abidin Şakir ÖZEN",
             "role": "Yönetim Kurulu Üyesi",
-            "image": "https://ulutek.com.tr/Uploads/2026/12/abidin-sakir-ozen-3229b2ed1125.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/12/abidin-sakir-ozen-3229b2ed1125-4629b9ff-480.jpg",
             "url": null
         },
         {
             "name": "Murat ÇAĞLAR",
             "role": "Yönetim Kurulu Üyesi",
-            "image": "https://ulutek.com.tr/Uploads/2026/12/murat-caglar-bf05a7f46fd5.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/12/murat-caglar-bf05a7f46fd5-6ff9a4a4-480.jpg",
             "url": null
         },
         {
             "name": "Cüneyt TAŞKESEN",
             "role": "Yönetim Kurulu Üyesi",
-            "image": "https://ulutek.com.tr/Uploads/2026/8/cuneyt-taskesen-71ee0e8eaec3.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/11/cuneyt-taskesen-71ee0e8eaec3-ded6d6ee-480.jpg",
             "url": null
         },
         {
             "name": "Murat İsmail Hamdi TANER",
             "role": "Yönetim Kurulu Üyesi",
-            "image": "https://ulutek.com.tr/Uploads/2026/8/murat-ismail-hamdi-taner-cf579f2e9159.jpg",
+            "image": "https://ulutek.com.tr/medya/2026/11/murat-ismail-hamdi-taner-cf579f2e9159-a4433dbe-480.jpg",
             "url": null
         }
     ],
@@ -559,25 +551,25 @@
         {
             "name": "Bursa Uludağ Üniversitesi",
             "share": 51.004,
-            "image": "https://ulutek.com.tr/Uploads/ortaklik-buu-1.png",
+            "image": "https://ulutek.com.tr/medya/2026/11/ortaklik-buu-1-08f9e06c-300.png",
             "url": "https://uludag.edu.tr/"
         },
         {
             "name": "Bursa Ticaret ve Sanayi Odası",
             "share": 41.985,
-            "image": "https://ulutek.com.tr/Uploads/ortaklik-btso-1.png",
+            "image": "https://ulutek.com.tr/medya/2026/11/ortaklik-btso-1-f221d81c-300.png",
             "url": "https://www.btso.org.tr/"
         },
         {
             "name": "Bursa Büyükşehir Belediyesi",
             "share": 6.813,
-            "image": "https://ulutek.com.tr/Uploads/ortaklik-bbb-1.png",
+            "image": "https://ulutek.com.tr/medya/2026/11/ortaklik-bbb-1-e2ad9789-300.png",
             "url": "https://bursa.bel.tr/"
         },
         {
-            "name": "Uludağ İhracatçı Birlikleri Genel Sekreterliği",
+            "name": "Uludağ İhracatçı Birlikleri",
             "share": 0.198,
-            "image": "https://ulutek.com.tr/Uploads/ortaklik-uib-1.png",
+            "image": "https://ulutek.com.tr/medya/2026/11/ortaklik-uib-1-3ac2dac2-300.png",
             "url": "https://uib.org.tr/"
         }
     ],
@@ -680,15 +672,15 @@
             "counts": [
                 {
                     "label": "Takipçi",
-                    "value": 4193
+                    "value": 4208
                 },
                 {
                     "label": "Takip",
-                    "value": 292
+                    "value": 293
                 },
                 {
                     "label": "Gönderi",
-                    "value": 1348
+                    "value": 1349
                 }
             ]
         },
@@ -721,7 +713,7 @@
             "counts": [
                 {
                     "label": "Takipçi",
-                    "value": 11630
+                    "value": 11629
                 },
                 {
                     "label": "Çalışan",
@@ -754,7 +746,7 @@
                 },
                 {
                     "label": "Görüntülenme",
-                    "value": 24081
+                    "value": 24082
                 }
             ]
         }

@@ -23,9 +23,9 @@ Opening `index.html` directly from disk won't work: the browser blocks loading t
 
 ## Refreshing the data
 
-A GitHub Action scrapes twice a day (around 09:00 and 15:00 Turkey time) and commits `data/site.json` when something changed (Actions tab → Scrape → Run workflow to run it now). Locally, run `npm run scrape`. A scrape is light: 9 page requests (home, contact, lunch menu, team, board, partners, three about pages) plus one per listed event (4 now), plus one per social account and its avatar, one after another. Facebook and Instagram open in a headless Chrome, as some of their numbers only appear after JavaScript runs. If the site's layout changes and the scrape comes back empty, the existing `data/site.json` is kept and the command exits with an error.
+A GitHub Action scrapes twice a day (around 09:00 and 15:00 Turkey time) and commits `data/site.json` when something changed (Actions tab → Scrape → Run workflow to run it now). Locally, run `npm run scrape`. A scrape is light: 10 page requests (home, news list, contact, lunch menu, team, board, partners, three about pages) plus one per listed event (3 now), plus one per social account and its avatar, one after another. Facebook and Instagram open in a headless Chrome, as some of their numbers only appear after JavaScript runs. If the site's layout changes and the scrape comes back empty, the existing `data/site.json` is kept and the command exits with an error.
 
-The stats under the quick links only exist as images on the site, so they're typed by hand into `data/highlights.json`. The scrape warns when those images change.
+The extra stats under "Sayılarla Ulutek Teknopark" were images on the old site, typed by hand into `data/highlights.json`. The redesigned site (December 2026) no longer shows them, so they can't be checked any more.
 
 ## Screenshot
 

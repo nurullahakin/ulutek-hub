@@ -7,7 +7,6 @@ import { chromium } from "playwright-core";
 
 const BASE = "https://ulutek.com.tr";
 const OUT = "data/site.json";
-const HIGHLIGHTS = "data/highlights.json";
 const AVATARS = "data/social";
 const UA = "Mozilla/5.0 (ulutek-hub scraper)";
 
@@ -34,21 +33,63 @@ function clean(s) {
 }
 
 /**
- * News and event cards share the same "flipbox" markup.
- * @param {cheerio.CheerioAPI} $
- * @param {string} heading Section heading text, e.g. "Haberler"
+ * Visible text, without the screen-reader-only parts like "(yeni sekmede açılır)".
+ * @param {cheerio.Cheerio<any>} el
  */
-function cards($, heading) {
-    const section = $("h2.title").filter((_, el) => clean($(el).text()) === heading).closest(".container");
-    return section.find(".by-flipbox-1").map((_, el) => {
+function text(el) {
+    return clean(el.clone().find(".visually-hidden").remove().end().text());
+}
+
+/**
+ * "2026-12-16T21:00:00Z" -> "17 Aralık 2026 Perşembe" and "00:00", in Turkey's time. The format of the old site, which the page reads.
+ * @param {string | undefined} iso
+ */
+function trDateTime(iso) {
+    if (!iso) {
+        return { date: null, time: null };
+    }
+    const d = new Date(iso);
+    const tz = { timeZone: "Europe/Istanbul" };
+    return {
+        date: d.toLocaleDateString("tr-TR", { ...tz, day: "numeric", month: "long", year: "numeric", weekday: "long" }),
+        time: d.toLocaleTimeString("tr-TR", { ...tz, hour: "2-digit", minute: "2-digit" }),
+    };
+}
+
+/**
+ * The latest news, from the news list: it has the images, the home page's three only small ones.
+ * @param {cheerio.CheerioAPI} $
+ */
+function news($) {
+    return $(".icerik-karti").slice(0, 4).map((_, el) => {
         const card = $(el);
-        const meta = card.find(".by-meta-row");
         return {
-            title: clean(card.find(".by-title").text()),
-            url: abs(card.find("a.by-btn").attr("href")),
+            title: text(card.find(".icerik-karti__baslik")),
+            url: abs(card.find(".icerik-karti__baslik a").attr("href")),
             image: abs(card.find("img").attr("src")),
-            date: clean(meta.has(".feather-calendar").find("span").first().text()) || null,
-            place: clean(meta.has(".feather-map-pin").find("span").first().text()) || null,
+            date: trDateTime(card.find("time").attr("datetime")).date,
+            place: null,
+        };
+    }).get();
+}
+
+/**
+ * The home page's events: upcoming and recent ones. Their images come from their own pages (addEventImages).
+ * The new site shows no place.
+ * @param {cheerio.CheerioAPI} $
+ */
+function events($) {
+    return $(".vitrin-etkinlik").map((_, el) => {
+        const card = $(el);
+        const { date, time } = trDateTime(card.find("time").attr("datetime"));
+        return {
+            title: text(card.find("h4")),
+            url: abs(card.find("h4 a").attr("href")),
+            image: null,
+            date,
+            // The site shows 00:00 when none was set.
+            time: time === "00:00" ? null : time,
+            place: null,
         };
     }).get();
 }
@@ -59,11 +100,11 @@ function cards($, heading) {
  * @param {cheerio.CheerioAPI} $
  */
 function people($) {
-    return $(".rbt-team").map((_, el) => ({
-        name: clean($(el).find(".title").text()),
-        role: clean($(el).find(".subtitle").text()),
+    return $(".kisi-karti").map((_, el) => ({
+        name: text($(el).find(".kisi-karti__ad")),
+        role: text($(el).find(".kisi-karti__gorev")),
         image: abs($(el).find("img").attr("src")),
-        url: abs($(el).find("a.dk-btn").attr("href")),
+        url: abs($(el).find("a.kisi-karti__kartvizit").attr("href")),
     })).get();
 }
 
@@ -72,11 +113,11 @@ function people($) {
  * @param {cheerio.CheerioAPI} $
  */
 function partners($) {
-    return $(".rbt-card").map((_, el) => ({
-        name: clean($(el).find(".rbt-card-title").text()),
-        share: Number($(el).find(".rbt-card-text").text().match(/%\s*([\d.,]+)/)?.[1].replace(",", ".") ?? NaN),
+    return $(".kurum-karti").map((_, el) => ({
+        name: text($(el).find(".icerik-karti__baslik")),
+        share: Number($(el).find(".kurum-karti__oran").text().match(/%\s*([\d.,]+)/)?.[1].replace(",", ".") ?? NaN),
         image: abs($(el).find("img").attr("src")),
-        url: abs($(el).find(".rbt-card-title a").attr("href")),
+        url: abs($(el).find(".icerik-karti__baslik a").attr("href")),
     })).get().filter((p) => p.name && Number.isFinite(p.share));
 }
 
@@ -87,25 +128,22 @@ function partners($) {
 function textPage($) {
     const types = { h2: "heading", p: "text", li: "item" };
     return {
-        title: clean($(".page-header h3").text()),
-        blocks: $(".thumb-wrapper .content").find("h2, p, li").map((_, el) => ({ type: types[el.tagName], text: clean($(el).text()) })).get().filter((b) => b.text),
+        title: clean($(".sayfa-basligi h1").text()),
+        blocks: $(".icerik-metni").find("h2, p, li").map((_, el) => ({ type: types[el.tagName], text: clean($(el).text()) })).get().filter((b) => b.text),
     };
 }
 
 /**
- * Start time from the event's own page, e.g. "14:00". The site shows 00:00 when none was set.
- * One page at a time; a failed page only loses its time.
- * @param {{ url: string | null }[]} events
+ * Each event's cover image, from its own page. One page at a time; a failed page only loses its image.
+ * @param {{ url: string | null, image: string | null }[]} events
  */
-async function addStartTimes(events) {
+async function addEventImages(events) {
     for (const e of events) {
-        e.time = null;
         try {
             const $ = await load(new URL(e.url).pathname);
-            const time = clean($(".rbt-course-details-list-wrapper li").filter((_, li) => clean($(li).children().first().text()) === "Başlangıç Saati").find(".rbt-feature-value").text());
-            e.time = /^\d\d:\d\d$/.test(time) && time !== "00:00" ? time : null;
+            e.image = abs($(".detay-kapak img").attr("src"));
         } catch (err) {
-            console.warn(`No start time for ${e.url}: ${err.message}`);
+            console.warn(`No image for ${e.url}: ${err.message}`);
         }
     }
 }
@@ -376,93 +414,81 @@ async function socialProfiles(social, previous) {
 }
 
 /**
- * The highlight stats are typed by hand from slider images, so only check whether those images changed.
- * @param {cheerio.CheerioAPI} $
+ * @param {any[]} previousMenu Kept while the site has no menu published.
  */
-async function checkHighlights($) {
-    try {
-        const { images } = JSON.parse(await readFile(HIGHLIGHTS, "utf8"));
-        const current = $(".rbt-gif-banner-area img").map((_, el) => abs($(el).attr("src"))).get();
-        if (current.join() !== images.join()) {
-            console.warn(`Slider images changed; update ${HIGHLIGHTS} by hand:\n${current.join("\n") || "(none found)"}`);
-        }
-    } catch (err) {
-        console.warn(`Could not check ${HIGHLIGHTS}: ${err.message}`);
-    }
-}
-
-async function scrape() {
-    const $ = await load("/");
-    await checkHighlights($);
-    const $c = await load("/iletisim");
-    const $m = await load("/yemek-liste");
-    const $t = await load("/ekibimiz");
-    const $b = await load("/yonetim-kurulu");
-    const $p = await load("/ortaklarimiz");
+async function scrape(previousMenu) {
+    const $ = await load("/tr");
+    const $n = await load("/tr/haberler");
+    const $c = await load("/tr/iletisim");
+    const $m = await load("/tr/yemek-liste");
+    const $t = await load("/tr/ekibimiz");
+    const $b = await load("/tr/yonetim-kurulu");
+    const $p = await load("/tr/ortaklarimiz");
     const about = [];
-    for (const path of ["/hakkimizda", "/misyon-ve-vizyon", "/kalite-politikamiz"]) {
+    for (const path of ["/tr/hakkimizda", "/tr/misyon-ve-vizyon", "/tr/kalite-politikamiz"]) {
         about.push(textPage(await load(path)));
     }
 
-    const org = JSON.parse($c('script[type="application/ld+json"]').first().text());
-    const addr = org.address ?? {};
+    const org = JSON.parse($('script[type="application/ld+json"]').filter((_, s) => $(s).text().includes('"Organization"')).first().text() || "{}");
+    /** @param {string} label e.g. "KEP adresi" */
+    const contactCard = (label) => $c(".iletisim-karti").filter((_, el) => clean($c(el).find(".iletisim-karti__etiket").text()) === label).find(".iletisim-karti__deger");
 
-    const stats = $(".rbt-counterup").map((_, el) => ({
-        label: clean($(el).find(".title").text()),
-        value: Number($(el).find(".odometer").attr("data-count")),
+    const stats = $(".sayi-karti").map((_, el) => ({
+        label: clean($(el).find(".sayi-karti__etiket").text()),
+        value: Number(clean($(el).find(".sayac .visually-hidden").text()).replace(/\./g, "")),
     })).get();
 
-    const ecosystem = $(".banner-overlay-section h4.title a").map((_, el) => ({
-        name: clean($(el).text()),
-        url: $(el).attr("href") === "#" ? null : abs($(el).attr("href")),
-    })).get();
+    const ecosystem = $(".ekosistem-karti").map((_, el) => {
+        const a = $(el).find(".ekosistem-karti__ad a");
+        return { name: text($(el).find(".ekosistem-karti__ad")), url: abs(a.attr("href")) };
+    }).get();
 
-    const quickLinks = $(".quick-access .user-list-wrapper a").map((_, el) => ({ name: clean($(el).find("span").first().text()), url: abs($(el).attr("href")) }))
-        .get();
+    const quickLinks = $(".mobil-menu__bolum").filter((_, el) => clean($(el).find(".mobil-menu__bolum-baslik").text()) === "Hızlı Erişim")
+        .find("a").map((_, el) => ({ name: text($(el)), url: abs($(el).attr("href")) })).get();
 
-    // About 4 weeks of lunches; the page picks today's. Holidays have their name as the only item.
-    const menu = $m(".ym-day").map((_, el) => ({
-        date: $m(el).attr("data-date"),
-        items: $m(el).find("li").map((_, li) => clean($m(li).text())).get(),
-    })).get();
+    // The new site has no menu published yet, and its layout for one is unknown: keep the last one until then.
+    const empty = clean($m(".yemek-listesi .bos-durum").text());
+    console.warn(`Lunch menu: ${empty ? `"${empty}"` : "published, in a layout scrape.js doesn't know yet"}; keeping the last one.`);
+    const menu = previousMenu;
 
-    const social = $(".footer-social a").map((_, el) => abs($(el).attr("href"))).get();
-
-    const kep = $(".footer-contact li").map((_, el) => clean($(el).text())).get().find((t) => t.includes("kep.tr")) ?? null;
+    const social = [...new Set($(".sosyal-medya a").map((_, el) => abs($(el).attr("href"))).get())];
 
     return {
         scrapedAt: new Date().toISOString(),
-        source: BASE + "/",
-        name: org.name ?? "Ulutek Teknopark",
-        description: org.description ?? $('meta[name="description"]').attr("content") ?? "",
+        source: BASE + "/tr",
+        name: org.alternateName ?? "Ulutek Teknopark",
+        description: $('meta[name="description"]').attr("content") ?? "",
         about,
         logo: org.logo ?? null,
         contact: {
-            address: clean($c(".feather-map-pin").closest("div").parent().find("p").first().text()) || addr.streetAddress || null,
+            address: text(contactCard("Adres")) || org.address?.streetAddress || null,
             phone: org.telephone ?? clean($('a[href^="tel:"]').first().text()),
             email: org.email ?? clean($('a[href^="mailto:"]').first().text()),
-            kep,
-            hours: org.openingHours ?? null,
-            map: org.hasMap ?? null,
-            geo: org.geo ? { lat: Number(org.geo.latitude), lng: Number(org.geo.longitude) } : null,
+            kep: text(contactCard("KEP adresi")) || null,
+            // Not on the new site any more; filled in from the last scrape.
+            hours: null,
+            map: abs(contactCard("Adres").find("a").attr("href")),
+            geo: null,
         },
         stats,
-        news: cards($, "Haberler"),
-        events: cards($, "Etkinlikler"),
+        news: news($n),
+        events: events($),
         ecosystem,
         quickLinks,
         menu,
         team: people($t),
         board: people($b),
         partners: partners($p),
-        partnersInfo: clean($p(".section-title p").first().text()) || null,
+        partnersInfo: clean($p(".icerik-metni p").first().text()) || null,
         social,
     };
 }
 
-const data = await scrape();
-await addStartTimes(data.events);
 const previous = await readFile(OUT, "utf8").then(JSON.parse, () => ({}));
+const data = await scrape(previous.menu ?? []);
+await addEventImages(data.events);
+data.contact.hours ??= previous.contact?.hours ?? null;
+data.contact.geo ??= previous.contact?.geo ?? null;
 data.socialProfiles = await socialProfiles(data.social, previous.socialProfiles ?? []);
 
 // Refuse to overwrite good data with a broken scrape (site layout changed, partial page, ...).
