@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-22T12:59:58.743Z",
+    "scrapedAt": "2026-12-23T12:44:48.468Z",
     "source": "https://ulutek.com.tr/",
     "name": "Ulutek Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa’da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -137,6 +137,13 @@
     ],
     "news": [
         {
+            "title": "ULUTEK’te İşletmelerin Finansal Risk Yönetimi Ele Alındı",
+            "url": "https://ulutek.com.tr/ulutekte-isletmelerin-finansal-risk-yonetimi-ele-alindi",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-dbe81a811887.jpg",
+            "date": "23 Aralık 2026 Çarşamba",
+            "place": null
+        },
+        {
             "title": "ULUTEK’te Teknopark Mevzuatı ve Vergi Avantajları Ele Alındı",
             "url": "https://ulutek.com.tr/ulutekte-teknopark-mevzuati-ve-vergi-avantajlari-ele-alindi",
             "image": "https://ulutek.com.tr//Uploads/2026/12/web-2365fd306b52.jpg",
@@ -144,9 +151,9 @@
             "place": null
         },
         {
-            "title": "ULUTEK 6. Geleneksel Halı Saha Futbol Turnuvası Tamamlandı: Kazanan AYEN Anadolu Parsları!",
-            "url": "https://ulutek.com.tr/ulutek-6-geleneksel-hali-saha-futbol-turnuvasi-tamamlandi-kazanan-ayen-anadolu-parslari",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-e51288f7876f.jpg",
+            "title": "Bursa’nın Teknoloji Ekosistemi Bu Kez Yeşil Sahada Buluştu",
+            "url": "https://ulutek.com.tr/bursanin-teknoloji-ekosistemi-bu-kez-yesil-sahada-bulustu",
+            "image": "https://ulutek.com.tr//Uploads/2026/12/web-a182303ee0b7.jpg",
             "date": "16 Aralık 2026 Çarşamba",
             "place": null
         },
@@ -155,13 +162,6 @@
             "url": "https://ulutek.com.tr/bursa-game-jam-2026da-uc-gunluk-heyecan-odul-toreniyle-taclandi",
             "image": "https://ulutek.com.tr//Uploads/2026/12/web-087d54fd73ad.jpg",
             "date": "15 Aralık 2026 Salı",
-            "place": null
-        },
-        {
-            "title": "Ulutek Teknopark’ta Yeni Dönem: Yeni Genel Müdür Doç.Dr. Halil İbrahim Akyıldız Oldu",
-            "url": "https://ulutek.com.tr/ulutek-teknoparkta-yeni-donem-yeni-genel-mudur-doc-dr-halil-ibrahim-akyildiz-oldu",
-            "image": "https://ulutek.com.tr//Uploads/2026/12/web-0ab7a75086c1.jpg",
-            "date": "09 Aralık 2026 Çarşamba",
             "place": null
         }
     ],
@@ -615,7 +615,7 @@
             "counts": [
                 {
                     "label": "Takipçi",
-                    "value": 1089
+                    "value": 1090
                 },
                 {
                     "label": "Takip",
@@ -721,7 +721,7 @@
             "counts": [
                 {
                     "label": "Takipçi",
-                    "value": 11626
+                    "value": 11630
                 },
                 {
                     "label": "Çalışan",
@@ -754,7 +754,7 @@
                 },
                 {
                     "label": "Görüntülenme",
-                    "value": 24080
+                    "value": 24081
                 }
             ]
         }
