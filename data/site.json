@@ -1,5 +1,5 @@
 {
-    "scrapedAt": "2026-12-23T17:19:45.268Z",
+    "scrapedAt": "2026-12-24T12:51:03.913Z",
     "source": "https://ulutek.com.tr/tr",
     "name": "ULUTEK Teknopark",
     "description": "Ulutek Teknoloji Geliştirme Bölgesi, Bursa'da AR-GE ve inovasyona odaklanan firmalara modern altyapı ve işbirliği fırsatları sunan bir teknoloji üssüdür.",
@@ -455,10 +455,10 @@
             "url": "https://ulutek.link/mkahraman"
         },
         {
-            "name": "Esra DEMİREL",
-            "role": "İdari ve Mali İşler Sorumlusu",
-            "image": "https://ulutek.com.tr/medya/2026/11/esra-demirel-81a468cbb4b64ba191445b599d670b96-32e51824-480.jpg",
-            "url": "https://ulutek.link/edemirel"
+            "name": "Burak YANIK",
+            "role": "Bilgi İşlem Sorumlusu",
+            "image": "https://ulutek.com.tr/medya/2026/12/byanik-999999999999-d5b9f92d-480.jpg",
+            "url": "https://ulutek.link/byanik"
         },
         {
             "name": "Huri ELALMIŞ",
@@ -473,10 +473,10 @@
             "url": "https://ulutek.link/herdogru"
         },
         {
-            "name": "Burak YANIK",
-            "role": "Bilgi İşlem Sorumlusu",
-            "image": "https://ulutek.com.tr/medya/2026/12/byanik-999999999999-d5b9f92d-480.jpg",
-            "url": "https://ulutek.link/byanik"
+            "name": "Esra DEMİREL",
+            "role": "İdari ve Mali İşler Sorumlusu",
+            "image": "https://ulutek.com.tr/medya/2026/11/esra-demirel-81a468cbb4b64ba191445b599d670b96-32e51824-480.jpg",
+            "url": "https://ulutek.link/edemirel"
         }
     ],
     "board": [
@@ -713,7 +713,7 @@
             "counts": [
                 {
                     "label": "Takipçi",
-                    "value": 11629
+                    "value": 11634
                 },
                 {
                     "label": "Çalışan",
@@ -746,7 +746,7 @@
                 },
                 {
                     "label": "Görüntülenme",
-                    "value": 24082
+                    "value": 24084
                 }
             ]
         }
